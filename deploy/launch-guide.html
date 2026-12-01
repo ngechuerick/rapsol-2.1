@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Rapsoltech Website Launch Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+    @page { size: A4; margin: 18mm 17mm 18mm 17mm; }
+    * { box-sizing: border-box; }
+    html { font-family: "Lexend", sans-serif; font-size: 10pt; color: #1f2937; line-height: 1.55; font-weight: 300; }
+    body { margin: 0; }
+    h1 { font-size: 26pt; font-weight: 700; color: #0a1628; line-height: 1.1; margin: 0 0 6pt; letter-spacing: -0.01em; }
+    h2 { font-size: 14pt; font-weight: 600; color: #0a1628; margin: 22pt 0 8pt; padding-bottom: 5pt; border-bottom: 1.5pt solid #fec00f; break-after: avoid; }
+    h3 { font-size: 10.5pt; font-weight: 600; color: #0a1628; margin: 12pt 0 4pt; break-after: avoid; }
+    p { margin: 0 0 7pt; }
+    strong { font-weight: 600; color: #0a1628; }
+    code { font-family: "Lexend", sans-serif; font-weight: 500; font-size: 9pt; background: #f1f5f9; padding: 1pt 3.5pt; border-radius: 3pt; color: #0a1628; word-break: break-word; }
+    .cover { border-left: 5pt solid #fec00f; padding: 4pt 0 4pt 14pt; margin-bottom: 14pt; }
+    .kicker { font-size: 8.5pt; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #174c8d; margin-bottom: 6pt; }
+    .sub { font-size: 11pt; color: #475569; margin: 0; }
+    .meta { font-size: 8.5pt; color: #64748b; margin-top: 8pt; }
+    .box { border: 1pt solid #e2e8f0; border-radius: 6pt; padding: 9pt 11pt; margin: 8pt 0; background: #f8fafc; break-inside: avoid; }
+    .box.warn { border-color: #fec00f; background: #fff8e6; }
+    .box.stop { border-color: #dc2626; background: #fef2f2; }
+    .box p:last-child, .box ul:last-child { margin-bottom: 0; }
+    .label { font-size: 8pt; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #174c8d; margin-bottom: 3pt; }
+    .box.warn .label { color: #7a5700; }
+    .box.stop .label { color: #b91c1c; }
+    ul, ol { margin: 0 0 7pt; padding-left: 15pt; }
+    li { margin-bottom: 3pt; }
+    ol.steps { list-style: none; padding: 0; counter-reset: step; }
+    ol.steps > li { counter-increment: step; position: relative; padding: 0 0 2pt 30pt; margin-bottom: 10pt; break-inside: avoid; }
+    ol.steps > li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 20pt; height: 20pt; border-radius: 50%; background: #0a1628; color: #fff; font-weight: 600; font-size: 9.5pt; text-align: center; line-height: 20pt; }
+    ol.steps > li > .t { font-weight: 600; color: #0a1628; font-size: 10.5pt; display: block; margin-bottom: 2pt; }
+    table { width: 100%; border-collapse: collapse; margin: 6pt 0 9pt; font-size: 9.2pt; }
+    th { text-align: left; font-weight: 600; color: #0a1628; background: #e4edfa; padding: 5pt 7pt; border: 0.75pt solid #c2d9f5; }
+    td { padding: 5pt 7pt; border: 0.75pt solid #e2e8f0; vertical-align: top; }
+    tr { break-inside: avoid; }
+    .check { list-style: none; padding-left: 0; }
+    .check li { position: relative; padding-left: 17pt; margin-bottom: 5pt; break-inside: avoid; }
+    .check li::before { content: ""; position: absolute; left: 0; top: 2.5pt; width: 9pt; height: 9pt; border: 1pt solid #0a1628; border-radius: 2pt; }
+    .tag { display: inline-block; font-size: 7.5pt; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 1pt 5pt; border-radius: 3pt; white-space: nowrap; }
+    .must { background: #fee2e2; color: #b91c1c; }
+    .soon { background: #ffefc2; color: #7a5700; }
+    .opt  { background: #e4edfa; color: #174c8d; }
+    .pb { break-before: page; }
+    .foot { margin-top: 18pt; padding-top: 7pt; border-top: 0.75pt solid #e2e8f0; font-size: 8pt; color: #64748b; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+    <div class="kicker">Rapsoltech Intergrated Solutions</div>
+    <h1>Website Launch Guide</h1>
+    <p class="sub">How to put the website live on cPanel, and everything you still need to add or change yourself.</p>
+    <p class="meta">Updated 1 December 2026 &nbsp;·&nbsp; Domain: rapsoltechconsulting.co.ke &nbsp;·&nbsp; Hosting: cPanel</p>
+</div>
+
+<div class="box">
+    <div class="label">What you need before you start</div>
+    <ul>
+        <li>Your cPanel login.</li>
+        <li>The three files in the project folder <code>deploy/out</code>:
+            <code>1-rapsoltech-app.zip</code>, <code>2-public_html.zip</code> and <code>3-database.sql</code>.</li>
+        <li>About 30 minutes.</li>
+    </ul>
+</div>
+
+<div class="box stop">
+    <div class="label">The one rule that keeps the site secure</div>
+    <p><strong>The application zip is extracted in your home folder, next to <code>public_html</code>. Never inside it.</strong>
+    Only the small second zip goes inside <code>public_html</code>. If the application ends up inside <code>public_html</code>,
+    your passwords file can be downloaded by anyone.</p>
+</div>
+
+<h2>Part 1. What you must add or change yourself</h2>
+<p>These are the things that could not be done for you, because they need your accounts, your passwords or your decisions.</p>
+
+<table>
+    <tr><th style="width:17%">When</th><th style="width:30%">What</th><th>Where and how</th></tr>
+    <tr>
+        <td><span class="tag must">Before launch</span></td>
+        <td><strong>Database name, user and password</strong></td>
+        <td>Create them in cPanel (Part 2, step 3), then type them into <code>rapsoltech/.env</code> on the server (step 7).
+            Without this, inquiries and subscribers are still emailed to you but are not saved in the database.</td>
+    </tr>
+    <tr>
+        <td><span class="tag must">Before launch</span></td>
+        <td><strong>Social media links</strong></td>
+        <td>The Twitter, Facebook and LinkedIn icons currently open each network's home page. Put your real profile addresses in
+            <code>config/site.php</code> (on the server: <code>rapsoltech/config/site.php</code>). To hide an icon, leave its address empty.</td>
+    </tr>
+    <tr>
+        <td><span class="tag soon">Right after launch</span></td>
+        <td><strong>Change the mailbox password</strong></td>
+        <td>The password of <code>info@</code> was shared in a chat and sits inside the app zip. Change it in cPanel under
+            <strong>Email Accounts</strong>, then update the <code>MAIL_PASSWORD</code> line in <code>rapsoltech/.env</code>.
+            Wrap the new password in single quotes if it contains <code>#</code>, <code>$</code> or spaces.</td>
+    </tr>
+    <tr>
+        <td><span class="tag soon">Right after launch</span></td>
+        <td><strong>Keep a backup</strong></td>
+        <td>The project only exists on your computer and the server. Copy the whole project folder to a second place
+            (external drive or cloud storage).</td>
+    </tr>
+    <tr>
+        <td><span class="tag opt">Optional</span></td>
+        <td><strong>Google Analytics</strong></td>
+        <td>Add your ID to <code>rapsoltech/.env</code> as <code>GOOGLE_ANALYTICS_ID=G-...</code>. Leave it empty and nothing is loaded from Google.</td>
+    </tr>
+    <tr>
+        <td><span class="tag opt">Optional</span></td>
+        <td><strong>Leadership photos and bios</strong></td>
+        <td>All five people show a default picture. Save real photos in <code>public/images/team/</code> and set them in
+            <code>resources/views/partials/_about-team.blade.php</code>. Four of the five bios are short placeholder lines.</td>
+    </tr>
+    <tr>
+        <td><span class="tag opt">Worth reviewing</span></td>
+        <td><strong>Content to double check</strong></td>
+        <td>
+            The About page timeline now has three true but thin entries, and three leadership bios are neutral one-liners. Send real milestones and bios when you can.<br />
+            The cleaning and property project write-ups on the home page are worded from limited detail. Confirm they are accurate.<br />
+            The eight job descriptions were rewritten (<code>app/Http/Controllers/CareersController.php</code>).<br />
+            The blog and the gallery are switched off until they have your own content.
+        </td>
+    </tr>
+</table>
+
+<div class="box warn">
+    <div class="label">Careful when editing .env on your computer</div>
+    <p>If <code>.env</code> is open in your code editor, close and reopen it before changing it. An old copy was saved over the
+    file once, which switched email back off. Laravel only reads lines that start with <code>MAIL_</code>;
+    lines starting with <code>EMAIL_</code> are ignored.</p>
+</div>
+
+<h2 class="pb">Part 2. Putting the site live, step by step</h2>
+
+<ol class="steps">
+    <li><span class="t">Set the PHP version</span>
+        Open <strong>Select PHP Version</strong> (or <strong>MultiPHP Manager</strong>) and choose PHP 8.2 or newer for the domain.
+        Make sure the <code>pdo_mysql</code> extension is ticked.</li>
+
+    <li><span class="t">Check the mailboxes</span>
+        Under <strong>Email Accounts</strong>, confirm both <code>info@</code> (the site sends from it) and
+        <code>inquiries@</code> (the site delivers to it) exist.</li>
+
+    <li><span class="t">Create the database</span>
+        Open <strong>MySQL Databases</strong>.
+        <ul>
+            <li>Under <em>Create New Database</em>, type a name such as <code>rapsoltech</code> and create it.</li>
+            <li>Under <em>Add New User</em>, create a user with a strong password. Write the password down.</li>
+            <li>Under <em>Add User To Database</em>, pick that user and database, then tick <strong>All Privileges</strong>.</li>
+        </ul>
+        cPanel puts your account name in front of both, for example <code>myaccount_rapsoltech</code>. Note the <strong>full</strong> names; you need them in step 7.</li>
+
+    <li><span class="t">Create the tables</span>
+        Open <strong>phpMyAdmin</strong>, click your new database in the left column, open the <strong>Import</strong> tab,
+        choose <code>3-database.sql</code> and click <strong>Go</strong>. Two tables appear on the left: <code>inquiries</code> and <code>subscribers</code>.</li>
+
+    <li><span class="t">Upload the application</span>
+        In <strong>File Manager</strong>, go to your home folder: the one that <em>contains</em> <code>public_html</code>.
+        Upload <code>1-rapsoltech-app.zip</code>, right-click it and choose <strong>Extract</strong>.
+        You now have a <code>rapsoltech</code> folder beside <code>public_html</code>.</li>
+
+    <li><span class="t">Upload the public files</span>
+        Open <code>public_html</code>. If an old site is there, move its files into a backup folder first.
+        Upload <code>2-public_html.zip</code> and extract it there. Turn on <strong>Settings &gt; Show Hidden Files</strong>:
+        <code>index.php</code> and <code>.htaccess</code> must sit directly inside <code>public_html</code>.</li>
+
+    <li><span class="t">Enter the database details</span>
+        Open <code>rapsoltech/.env</code> (a hidden file), right-click, <strong>Edit</strong>. Fill in these three lines with the values from step 3 and save:
+        <table>
+            <tr><th style="width:34%">Line</th><th>What to put</th></tr>
+            <tr><td><code>DB_DATABASE=</code></td><td>Full database name, e.g. <code>myaccount_rapsoltech</code></td></tr>
+            <tr><td><code>DB_USERNAME=</code></td><td>Full database user name</td></tr>
+            <tr><td><code>DB_PASSWORD=</code></td><td>That user's password. Use single quotes around it if it has <code>#</code>, <code>$</code> or spaces.</td></tr>
+        </table>
+        While you are there, check <code>APP_URL</code> is your live address. The email settings are already filled in.</li>
+
+    <li><span class="t">Turn on HTTPS</span>
+        Under <strong>SSL/TLS Status</strong>, run <strong>AutoSSL</strong> for the domain. Then under <strong>Domains</strong>,
+        switch on <strong>Force HTTPS Redirect</strong>. The site looks unstyled and its forms fail until the certificate is active.</li>
+
+    <li><span class="t">Clean up</span>
+        Delete both zip files from the server. The app zip contains your email password.</li>
+</ol>
+
+<h2>Part 3. Check everything is working</h2>
+<ul class="check">
+    <li>The home page, a service page and <code>/contact</code> load fully styled, with a padlock in the address bar.</li>
+    <li>Send the contact form. The button shows "Sending...", then a green confirmation appears. The message arrives at <code>inquiries@</code> and appears in phpMyAdmin under <code>inquiries</code>.</li>
+    <li>Enter an email in the footer <strong>Subscribe</strong> box. You see "You're subscribed", an email arrives, and the address appears in phpMyAdmin under <code>subscribers</code>.</li>
+    <li>Subscribe again with the same email. You see "You are already part of our community! Tune in for updates!" and no second email arrives.</li>
+    <li>Open <code>https://rapsoltechconsulting.co.ke/.env</code>. It must show the "page not found" page.</li>
+    <li>Open <code>/robots.txt</code> and <code>/sitemap.xml</code>. Both load and every address starts with <code>https://rapsoltechconsulting.co.ke</code>.</li>
+    <li>The first page you open shows the logo on frosted glass for about a second, then clears. Other pages open straight away.</li>
+    <li>Open the site on a phone. The menu button opens the menu.</li>
+</ul>
+
+<h2 class="pb">Part 4. Getting found on Google</h2>
+<p>The site is built to be read by search engines: every page has its own title and description, one official address,
+a sitemap, and structured data describing the company, its services and the FAQs. None of that helps until Google
+knows the site exists. These three steps are done once, after launch, from your own Google account.</p>
+
+<ol class="steps">
+    <li><span class="t">Add the site to Google Search Console</span>
+        Go to <strong>search.google.com/search-console</strong> and add a property. Choose <strong>Domain</strong> and enter
+        <code>rapsoltechconsulting.co.ke</code>. Google gives you a TXT record. Add it in cPanel under
+        <strong>Zone Editor</strong> for the domain, then click Verify. It can take up to an hour to be accepted.</li>
+
+    <li><span class="t">Submit the sitemap</span>
+        In Search Console open <strong>Sitemaps</strong>, type <code>sitemap.xml</code> and submit. Google then discovers all
+        the pages. First results usually appear within a few days; full indexing takes a few weeks.</li>
+
+    <li><span class="t">Create a Google Business Profile</span>
+        At <strong>google.com/business</strong>, add the company with the same name, phone number and Ruiru address that
+        appear on the website. This is what puts you on Google Maps and in "near me" searches, and it is where real client
+        reviews will come from.</li>
+</ol>
+
+<div class="box warn">
+    <div class="label">Three things that hold the ranking back until you fix them</div>
+    <ul>
+        <li><strong>Placeholder social links.</strong> Put your real profile addresses in <code>config/site.php</code>.
+            They are also what tells Google those profiles belong to you.</li>
+        <li><strong>The company name spelling.</strong> The site says "Intergrated" throughout. People search for
+            "Integrated". If the registered name really is spelled that way, leave it; otherwise ask for it to be corrected.</li>
+        <li><strong>The registered office.</strong> The privacy policy says Westlands, Nairobi; the contact page says
+            Ruiru Lelani. Google trusts a business more when the address is the same everywhere.</li>
+    </ul>
+</div>
+
+<div class="box">
+    <div class="label">What "100% SEO" can and cannot mean</div>
+    <p>Everything that is decided by how the site is built has been checked on all 16 pages and is covered by automatic
+    tests. Where you rank is decided by things outside the code: how long the site has existed, who links to it,
+    reviews, and how much useful content it has. Expect that to build over months, not days.</p>
+</div>
+
+<h2 class="pb">Part 5. Reading inquiries and subscribers in the database</h2>
+<p>Open <strong>phpMyAdmin</strong> and click your database. It has two tables.</p>
+<h3>inquiries: every contact form message</h3>
+<p>Each row is one message, with the sender's name, email, company, phone, the services they ticked, their budget and the message itself. Click <strong>created_at</strong> to sort newest first.</p>
+<table>
+    <tr><th style="width:26%">Column</th><th>Meaning</th></tr>
+    <tr><td><code>emailed</code></td><td><strong>1</strong> means the notification email was sent. <strong>0</strong> means the email failed, so this copy is the only one: reply to that person from here.</td></tr>
+    <tr><td><code>created_at</code></td><td>Date and time the message was sent (Nairobi time).</td></tr>
+</table>
+<p>Check this table every day or two until you are sure the emails are arriving.</p>
+<h3>subscribers: everyone who signed up for updates</h3>
+<p>Each row is one person:</p>
+<table>
+    <tr><th style="width:26%">Column</th><th>Meaning</th></tr>
+    <tr><td><code>email</code></td><td>The address, in lower case. Each address can only appear once.</td></tr>
+    <tr><td><code>source_page</code></td><td>The page they were on when they signed up.</td></tr>
+    <tr><td><code>created_at</code></td><td>Date and time they signed up (Nairobi time).</td></tr>
+</table>
+<p>To download the list, open the table and use the <strong>Export</strong> tab with the format set to CSV. It opens in Excel.</p>
+<p>To remove someone who asks to unsubscribe, tick their row and click <strong>Delete</strong>.</p>
+
+<h2>Part 6. If something goes wrong</h2>
+<p>The exact error is always written to <code>rapsoltech/storage/logs/</code>. Open the newest file there.</p>
+<table>
+    <tr><th style="width:36%">What you see</th><th>Likely cause and fix</th></tr>
+    <tr><td>Blank page or "Error 500"</td><td>PHP is older than 8.2, or the <code>rapsoltech/storage</code> folder is not writable. Set its folders to permission 755.</td></tr>
+    <tr><td>Page loads with no styling</td><td>HTTPS is not active yet, or the <code>build</code> folder is missing from <code>public_html</code>.</td></tr>
+    <tr><td>Home page works, other pages show "not found"</td><td><code>.htaccess</code> is missing from <code>public_html</code>. Show hidden files and upload it again.</td></tr>
+    <tr><td>"Sorry, we could not send your message"</td><td>The email settings in <code>.env</code> are wrong, most often the password after it was changed.</td></tr>
+    <tr><td>Form says "This page has expired"</td><td>The page was left open for hours; refresh and resend. If it happens every time, HTTPS is not active.</td></tr>
+    <tr><td>Forms work but the tables stay empty</td><td>The three <code>DB_</code> lines in <code>.env</code> are wrong, or the tables were not imported (step 4). The emails still reach you, so nobody is lost.</td></tr>
+    <tr><td>Changes do not appear after an update</td><td>Delete the files inside <code>rapsoltech/bootstrap/cache</code> and <code>rapsoltech/storage/framework/views</code>.</td></tr>
+</table>
+
+<h2>Part 7. Updating the site later</h2>
+<p>On your computer, stop <code>npm run dev</code> if it is running, then run these two commands in the project folder:</p>
+<div class="box">
+    <p><code>npm run build</code></p>
+    <p><code>php deploy/build-package.php</code></p>
+</div>
+<p>This rebuilds the zips in <code>deploy/out</code>. Upload and extract them as in Part 2, with one difference:</p>
+<div class="box warn">
+    <div class="label">Keep these two on the server</div>
+    <p>When replacing the <code>rapsoltech</code> folder, <strong>keep its <code>.env</code> file and its <code>storage</code> folder</strong>.
+    The <code>.env</code> on the server holds your database details, and <code>storage</code> holds uploaded CVs and the logs.
+    Your inquiries and subscribers are safe either way: they live in the database, not in the files.</p>
+</div>
+
+<h2>Quick reference: where each setting lives</h2>
+<table>
+    <tr><th style="width:38%">To change</th><th>Edit</th></tr>
+    <tr><td>Where inquiries and sign-ups are emailed</td><td><code>CONTACT_EMAIL</code> in <code>.env</code></td></tr>
+    <tr><td>Email account the site sends from</td><td>The <code>MAIL_</code> lines in <code>.env</code></td></tr>
+    <tr><td>Database connection</td><td>The <code>DB_</code> lines in <code>.env</code></td></tr>
+    <tr><td>Google Analytics</td><td><code>GOOGLE_ANALYTICS_ID</code> in <code>.env</code></td></tr>
+    <tr><td>Social media links</td><td><code>config/site.php</code></td></tr>
+    <tr><td>Services and the Services menu</td><td><code>app/Http/Controllers/ServicesController.php</code></td></tr>
+    <tr><td>Job openings</td><td><code>app/Http/Controllers/CareersController.php</code></td></tr>
+    <tr><td>Leadership team</td><td><code>resources/views/partials/_about-team.blade.php</code></td></tr>
+    <tr><td>Footer and navigation</td><td><code>resources/views/components/</code></td></tr>
+</table>
+
+<p class="foot">Rapsoltech Intergrated Solutions website. This guide is generated from <code>deploy/launch-guide.html</code> in the project folder.</p>
+
+</body>
+</html>

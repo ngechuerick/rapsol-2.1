@@ -1,0 +1,40 @@
+<section class="relative border-t border-zinc-200 dark:border-zinc-800 overflow-hidden bg-zinc-900 dark:bg-zinc-950">
+    <div
+        class="absolute -right-8 -bottom-6 font-display font-black text-[11.25rem] leading-none text-white/3 select-none"
+        aria-hidden="true"
+    >
+        RTC
+    </div>
+
+    <div class="relative px-7 py-20 text-center" data-animate>
+        <div class="flex items-center justify-center gap-3 mb-7">
+            <span class="text-sm font-semibold uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-400">Careers at Rapsoltech</span>
+        </div>
+
+        <h2
+            class="font-display text-4xl md:text-5xl font-black text-white leading-tight tracking-tight mb-5 max-w-2xl mx-auto"
+        >
+            Want to <span class="text-gold-400">join us</span>?
+        </h2>
+
+        <p class="text-base text-zinc-500 dark:text-zinc-400 leading-relaxed mb-10 max-w-lg mx-auto">We are always glad to hear from engineers, designers and consultants who care about doing careful work for real clients.</p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a
+                href="/careers"
+                class="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl font-display font-semibold text-sm bg-black-pearl-300 hover:bg-black-pearl-400 text-shark-900 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-black/30"
+            >
+                View open roles
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M5 12h14M12 5l7 7-7 7" />
+                </svg>
+            </a>
+            <a
+                href="/contact"
+                class="inline-flex items-center gap-2 px-7 py-3.5 rounded-lg font-display font-semibold text-sm border border-zinc-700 hover:border-zinc-500 text-zinc-300 hover:text-white transition-all duration-200 hover:-translate-y-0.5"
+            >
+                Get in touch
+            </a>
+        </div>
+    </div>
+</section>

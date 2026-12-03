@@ -21,10 +21,11 @@ class NewsletterController extends Controller
      * to the page they were on, scrolled to the form, with the outcome shown
      * beside it.
      *
-     * The database is treated as helpful, not essential: if it cannot be
-     * reached (wrong details in .env, table not created yet), the sign-up
-     * still goes to the inbox and the problem is written to the log, rather
-     * than the visitor seeing an error.
+     * Saving and emailing are independent on purpose, exactly as on the
+     * contact form. The visitor is told it worked as long as EITHER one
+     * succeeded, because either way the address is in your hands. A mail
+     * server problem must never stop people from subscribing; it is written
+     * to the log instead. Only when both fail are they asked to try again.
      */
     public function subscribe(Request $request)
     {
@@ -56,23 +57,14 @@ class NewsletterController extends Controller
             return $back->with('newsletter_status', 'already');
         }
 
-        try {
-            Mail::to(config('mail.contact_address'))
-                ->send(new NewsletterSignup($email, url()->previous()));
-        } catch (Throwable $e) {
-            Log::error('Newsletter sign-up could not be sent', [
-                'error' => $e->getMessage(),
-                'email' => $email,
-            ]);
+        $saved   = $this->remember($email, url()->previous());
+        $emailed = $this->notify($email, url()->previous());
 
+        if (!$saved && !$emailed) {
             return $back
                 ->withErrors(['email' => 'Sorry, we could not sign you up just now. Please try again shortly.'], 'newsletter')
                 ->withInput($request->only('email'));
         }
-
-        // Only saved once the email has actually gone out, so a failed
-        // attempt can simply be tried again.
-        $this->remember($email, url()->previous());
 
         return $back->with('newsletter_status', 'subscribed');
     }
@@ -88,7 +80,11 @@ class NewsletterController extends Controller
         }
     }
 
-    private function remember(string $email, string $sourcePage): void
+    /**
+     * Save the address. Returns false instead of failing when the database
+     * cannot be reached, so the email can still go out.
+     */
+    private function remember(string $email, string $sourcePage): bool
     {
         try {
             // firstOrCreate, not create: two submissions arriving together
@@ -97,13 +93,31 @@ class NewsletterController extends Controller
                 ['email' => $email],
                 ['source_page' => Str::limit($sourcePage, 250, '')],
             );
+
+            return true;
         } catch (Throwable $e) {
-            // The inbox already has this sign-up, so nothing is lost; the
-            // address just is not on the list in the database.
             Log::warning('Subscriber could not be saved to the database', [
                 'error' => $e->getMessage(),
                 'email' => $email,
             ]);
+
+            return false;
+        }
+    }
+
+    private function notify(string $email, string $sourcePage): bool
+    {
+        try {
+            Mail::to(config('mail.contact_address'))->send(new NewsletterSignup($email, $sourcePage));
+
+            return true;
+        } catch (Throwable $e) {
+            Log::error('Newsletter sign-up could not be emailed', [
+                'error' => $e->getMessage(),
+                'email' => $email,
+            ]);
+
+            return false;
         }
     }
 }

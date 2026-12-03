@@ -59,6 +59,17 @@
     id="cta"
     class="relative border-t border-shark-200 dark:border-shark-800 overflow-hidden bg-shark-900 dark:bg-shark-950"
 >
+    {{-- The city behind the words, darkened so white text stays readable --}}
+    <img
+        src="{{ asset('images/photos/about-nairobi.jpg') }}"
+        alt=""
+        width="1600"
+        height="416"
+        loading="lazy"
+        class="absolute inset-0 w-full h-full object-cover"
+    />
+    <div class="absolute inset-0 bg-black-pearl-950/85" aria-hidden="true"></div>
+
     {{-- Large ambient text --}}
     <div
         class="absolute -right-8 -bottom-6 font-display font-black text-[11.25rem] leading-none text-white/3 select-none pointer-events-none"
@@ -110,7 +121,7 @@
 
         {{-- Trust signals --}}
         <div class="mt-12 flex flex-wrap items-center justify-center gap-6 pt-8 border-t border-shark-800">
-            @foreach (['Project delivery', 'Quality', 'GDPR compliance', 'Consulting'] as $trust)
+            @foreach (['One accountable partner', 'Agreed response times', 'Data Protection Act, 2019', 'Statutory documents on request'] as $trust)
                 <div class="flex items-center gap-2 text-sm text-shark-300">
                     <svg class="w-3.5 h-3.5 text-gold-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path d="M4.5 12.75l6 6 9-13.5" />

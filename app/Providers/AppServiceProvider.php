@@ -18,6 +18,38 @@ class AppServiceProvider extends ServiceProvider
     }
 
     /**
+     * On the live site, give outgoing email a second route.
+     *
+     * The site is set to send through the mailbox's SMTP login. On shared
+     * hosting that connection can fail from the web server itself even when
+     * the login is correct (it did on the first deployment), and every form
+     * notification was lost with it. So when the site is configured for
+     * SMTP, mail is sent through a chain instead: SMTP first and, if that
+     * throws, the server's own mail program (sendmail), which needs no login
+     * and no network connection.
+     *
+     * Nothing changes on a developer's machine, or when MAIL_MAILER is set
+     * to anything other than "smtp". Set MAIL_FALLBACK=false in .env to
+     * switch it off.
+     */
+    private function useMailFallback(): void
+    {
+        if (
+            !$this->app->environment('production')
+            || config('mail.default') !== 'smtp'
+            || !filter_var(env('MAIL_FALLBACK', true), FILTER_VALIDATE_BOOLEAN)
+        ) {
+            return;
+        }
+
+        config([
+            'mail.mailers.sendmail.path'    => env('MAIL_SENDMAIL_PATH', '/usr/sbin/sendmail -t -i'),
+            'mail.mailers.failover.mailers' => ['smtp', 'sendmail'],
+            'mail.default'                  => 'failover',
+        ]);
+    }
+
+    /**
      * Bootstrap any application services.
      */
     public function boot(): void
@@ -28,6 +60,8 @@ class AppServiceProvider extends ServiceProvider
         if ($this->app->environment('production')) {
             URL::forceScheme('https');
         }
+
+        $this->useMailFallback();
 
         /*
         | The navbar's Services dropdown is generated from the same array that

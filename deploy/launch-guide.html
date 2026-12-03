@@ -52,7 +52,7 @@
 <body>
 
 <div class="cover">
-    <div class="kicker">Rapsoltech Intergrated Solutions</div>
+    <div class="kicker">Rapsoltech Integrated Solutions</div>
     <h1>Website Launch Guide</h1>
     <p class="sub">How to put the website live on cPanel, and everything you still need to add or change yourself.</p>
     <p class="meta">Updated 1 December 2026 &nbsp;·&nbsp; Domain: rapsoltechconsulting.co.ke &nbsp;·&nbsp; Hosting: cPanel</p>
@@ -66,6 +66,19 @@
             <code>1-rapsoltech-app.zip</code>, <code>2-public_html.zip</code> and <code>3-database.sql</code>.</li>
         <li>About 30 minutes.</li>
     </ul>
+</div>
+
+<div class="box warn">
+    <div class="label">Which files to upload: check your PHP version first</div>
+    <p>The website comes in two editions. They look and behave the same; only the software underneath differs.</p>
+    <table>
+        <tr><th style="width:30%">Your domain runs</th><th style="width:30%">Upload the files in</th><th>Notes</th></tr>
+        <tr><td><strong>PHP 8.2 or newer</strong></td><td><code>deploy/out</code></td><td>The preferred edition (Laravel 12). Fully supported with security updates.</td></tr>
+        <tr><td><strong>PHP 8.1</strong></td><td><code>deploy/out-php81</code></td><td>The fallback edition (Laravel 10), for a host that cannot go above 8.1. Neither Laravel 10 nor PHP 8.1 still receives security fixes, so move to the other edition as soon as your host allows.</td></tr>
+    </table>
+    <p>To see which you have, open <strong>MultiPHP Manager</strong> in cPanel and read the version shown next to your domain.
+    Uploading the <code>deploy/out</code> edition to a PHP 8.1 domain gives the error "Your Composer dependencies require a PHP version &gt;= 8.2.0".</p>
+    <p><strong>Uploading a new package replaces <code>public_html/.htaccess</code>.</strong> If you had chosen a PHP version for the domain, check it again afterwards.</p>
 </div>
 
 <div class="box stop">
@@ -139,7 +152,7 @@
 
 <ol class="steps">
     <li><span class="t">Set the PHP version</span>
-        Open <strong>Select PHP Version</strong> (or <strong>MultiPHP Manager</strong>) and choose PHP 8.2 or newer for the domain.
+        Open <strong>Select PHP Version</strong> (or <strong>MultiPHP Manager</strong>) and check which PHP version the domain runs, and pick the matching edition from the table at the start of this guide. Choose 8.2 or newer if you can.
         Make sure the <code>pdo_mysql</code> extension is ticked.</li>
 
     <li><span class="t">Check the mailboxes</span>
@@ -221,15 +234,10 @@ knows the site exists. These three steps are done once, after launch, from your 
 </ol>
 
 <div class="box warn">
-    <div class="label">Three things that hold the ranking back until you fix them</div>
-    <ul>
-        <li><strong>Placeholder social links.</strong> Put your real profile addresses in <code>config/site.php</code>.
-            They are also what tells Google those profiles belong to you.</li>
-        <li><strong>The company name spelling.</strong> The site says "Intergrated" throughout. People search for
-            "Integrated". If the registered name really is spelled that way, leave it; otherwise ask for it to be corrected.</li>
-        <li><strong>The registered office.</strong> The privacy policy says Westlands, Nairobi; the contact page says
-            Ruiru Lelani. Google trusts a business more when the address is the same everywhere.</li>
-    </ul>
+    <div class="label">One thing that holds the ranking back until you fix it</div>
+    <p><strong>Placeholder social links.</strong> The X link is your real profile, but Facebook and LinkedIn still open
+    each network's home page. Put your real profile addresses in <code>config/site.php</code>, or leave one empty to
+    hide its icon. They are also what tells Google those profiles belong to you.</p>
 </div>
 
 <div class="box">
@@ -301,7 +309,7 @@ knows the site exists. These three steps are done once, after launch, from your 
     <tr><td>Footer and navigation</td><td><code>resources/views/components/</code></td></tr>
 </table>
 
-<p class="foot">Rapsoltech Intergrated Solutions website. This guide is generated from <code>deploy/launch-guide.html</code> in the project folder.</p>
+<p class="foot">Rapsoltech Integrated Solutions website. This guide is generated from <code>deploy/launch-guide.html</code> in the project folder.</p>
 
 </body>
 </html>

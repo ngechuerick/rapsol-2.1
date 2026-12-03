@@ -231,15 +231,51 @@ class FormsTest extends TestCase
             ->assertDontSee("You're subscribed", false);
     }
 
-    public function test_a_failed_signup_is_not_remembered_so_it_can_be_retried(): void
+    public function test_signup_succeeds_and_is_saved_when_the_mail_server_fails(): void
+    {
+        // What happened on the live site: the server could not send mail,
+        // and every visitor was told the sign-up had failed.
+        Mail::shouldReceive('to')->once()->andThrow(new RuntimeException('SMTP is down'));
+
+        $this->from('/about')->post('/newsletter', ['email' => 'reader@client.test'])
+            ->assertRedirect(url('/about') . '#newsletter')
+            ->assertSessionHas('newsletter_status', 'subscribed');
+
+        $this->assertDatabaseHas('subscribers', ['email' => 'reader@client.test']);
+    }
+
+    public function test_visitor_is_asked_to_retry_a_signup_only_when_both_email_and_database_fail(): void
     {
         Mail::shouldReceive('to')->once()->andThrow(new RuntimeException('SMTP is down'));
+        Schema::drop('subscribers');
 
         $this->from('/')->post('/newsletter', ['email' => 'reader@client.test'])
             ->assertSessionHasErrorsIn('newsletter', ['email'])
             ->assertSessionMissing('newsletter_status');
+    }
 
-        $this->assertSame(0, Subscriber::count());
+    public function test_live_site_sends_through_smtp_then_falls_back_to_the_servers_own_mailer(): void
+    {
+        config(['mail.default' => 'smtp', 'mail.mailers.failover.mailers' => ['smtp', 'log']]);
+        $this->app['env'] = 'production';
+
+        (new \App\Providers\AppServiceProvider($this->app))->boot();
+
+        $this->assertSame('failover', config('mail.default'));
+        $this->assertSame(['smtp', 'sendmail'], config('mail.mailers.failover.mailers'));
+        $this->assertInstanceOf(
+            \Symfony\Component\Mailer\Transport\FailoverTransport::class,
+            app('mail.manager')->mailer('failover')->getSymfonyTransport()
+        );
+    }
+
+    public function test_mail_fallback_is_left_alone_outside_the_live_site(): void
+    {
+        config(['mail.default' => 'smtp']);
+
+        (new \App\Providers\AppServiceProvider($this->app))->boot();
+
+        $this->assertSame('smtp', config('mail.default'));
     }
 
     public function test_newsletter_email_shows_the_address_that_signed_up(): void

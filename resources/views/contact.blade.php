@@ -1,6 +1,6 @@
 @extends ('layouts.app')
-@section ('title', 'Contact | Rapsoltech Intergrated Solutions')
-@section ('description', 'Talk to Rapsoltech Intergrated Solutions about your project. Book a free consultation with our Nairobi team, or reach us on WhatsApp, phone or email.')
+@section ('title', 'Contact | Rapsoltech Integrated Solutions')
+@section ('description', 'Talk to Rapsoltech Integrated Solutions about your project. Book a free consultation with our Nairobi team, or reach us on WhatsApp, phone or email.')
 
 {{-- The FAQ list. Used twice: for the questions shown on the page, and
      for the structured data that lets search engines show them directly
@@ -22,7 +22,7 @@
                     ['Can you work with the systems we already use?',
                      'Usually, yes. Connecting to existing software such as accounting, ERP and CRM systems, and moving data out of spreadsheets, is a regular part of what we do. We check what you have before recommending anything new.'],
                     ['What happens after the project goes live?',
-                     'We train the people who will use it, hand over the documentation and stay on call for 90 days. After that you can keep us on a maintenance retainer or run it yourselves.'],
+                     'We train the people who will use it, hand over the documentation and stay involved through a support agreement, with regular check-ins and reviews that look for ways to improve.'],
                     ['Do you work with small businesses?',
                      'Yes. We work with organisations of every size, from sole traders and SMEs to NGOs and larger institutions. Tell us your budget range on the form and we will be honest about what it can achieve.'],
                     ['Will our information stay confidential?',
@@ -132,12 +132,15 @@
                         ['Email', 'info@rapsoltechconsulting.co.ke',
                          '<path d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"/>',
                          'mailto:info@rapsoltechconsulting.co.ke'],
-                        ['Phone', '+254 103184092',
+                        ['Phone', '+254 103 184 092',
                          '<path d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 6.75Z"/>',
                          'tel:+254103184092'],
-                        ['Office', 'Ruiru Lelani, Kenya',
+                        ['WhatsApp', '+254 111 913 060',
+                         '<path d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 0 1-2.555-.337A5.972 5.972 0 0 1 5.41 20.97a5.969 5.969 0 0 1-.474-.065 4.48 4.48 0 0 0 .978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25Z"/>',
+                         'https://wa.me/' . preg_replace('/\D/', '', config('site.whatsapp.number'))],
+                        ['Office', 'Ruiru, Kiambu County, Kenya',
                          '<path d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/><path d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"/>',
-                         'https://www.google.com/maps/search/?api=1&query=Lelani%2C+Ruiru%2C+Kenya'],
+                         'https://www.google.com/maps/search/?api=1&query=Ruiru%2C+Kiambu+County%2C+Kenya'],
                     ] as [$label, $value, $icon, $href])
                             <a href="{{ $href }}" class="flex items-start gap-3 group">
                                 <div
@@ -182,9 +185,9 @@
                 >
                     <p class="text-sm text-shark-500 dark:text-shark-400">
                         <span class="font-semibold text-shark-700 dark:text-shark-300"
-                            >Average response time: 4 hours</span
+                            >Office hours</span
                         >
-                        &nbsp;&nbsp;Monday to Friday, 9am to 6pm EAT
+                        &nbsp;&nbsp;Monday to Friday, 8.00 am to 5.00 pm
                     </p>
                 </div>
             </div>

@@ -1,5 +1,5 @@
 @extends ('layouts.app')
-@section ('title', $job['title'] . ' | Rapsoltech Intergrated Solutions')
+@section ('title', $job['title'] . ' | Rapsoltech Integrated Solutions')
 
 @section ('content')
     {{-- ════════════════════════════
@@ -346,7 +346,7 @@
                         class="block text-sm font-semibold uppercase tracking-[0.15em] text-zinc-500 dark:text-zinc-400 mb-2"
                         for="cover"
                     >
-                        Why Rapsoltech Intergrated Solutions? <span class="text-gold-800 dark:text-gold-400">*</span>
+                        Why Rapsoltech Integrated Solutions? <span class="text-gold-800 dark:text-gold-400">*</span>
                     </label>
                     <textarea
                         id="cover"

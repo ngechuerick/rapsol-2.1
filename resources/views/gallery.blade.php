@@ -1,6 +1,6 @@
 @extends ('layouts.app')
-@section ('title', 'Gallery | Rapsoltech Intergrated Solutions')
-@section ('description', 'A look at the work, the team and the projects Rapsoltech Intergrated Solutions has delivered across East Africa.')
+@section ('title', 'Gallery | Rapsoltech Integrated Solutions')
+@section ('description', 'A look at the work, the team and the projects Rapsoltech Integrated Solutions has delivered across East Africa.')
 
 @section ('content')
     {{-- HERO --}}
@@ -25,7 +25,7 @@
             data-animate
             data-delay="1"
         >
-            Inside <span class="text-black-pearl-900 dark:text-gold-400">Rapsoltech Intergrated Solutions</span>
+            Inside <span class="text-black-pearl-900 dark:text-gold-400">Rapsoltech Integrated Solutions</span>
         </h1>
 
         <p
@@ -63,7 +63,7 @@
                 [
                     'category' => 'Office & Team',
                     'src'      => 'https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80',
-                    'alt'      => 'Rapsoltech Intergrated Solutions',
+                    'alt'      => 'Rapsoltech Integrated Solutions',
                     'caption'  => 'Our Westlands HQ',
                     'span'     => 'tall',
                 ],

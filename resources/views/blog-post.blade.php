@@ -1,5 +1,5 @@
 @extends ('layouts.app')
-@section ('title', $post['title'] . ' | Rapsoltech Intergrated Solutions')
+@section ('title', $post['title'] . ' | Rapsoltech Integrated Solutions')
 
 @section ('content')
     {{-- ════════════════════════════
@@ -181,7 +181,7 @@
                     class="p-5 rounded-xl border border-gold-200 dark:border-gold-800/40 bg-gold-50 dark:bg-gold-950/20"
                 >
                     <h4 class="font-display font-bold text-sm text-zinc-900 dark:text-white mb-2">
-                        Work with Rapsoltech Intergrated Solutions
+                        Work with Rapsoltech Integrated Solutions
                     </h4>
                     <p class="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed mb-4">Need help with {{ Str::lower($post['category']) }}? Let's talk about your project.</p>
                     <a
@@ -241,7 +241,7 @@
                     <div class="flex items-center gap-3">
                         <div class="w-8 h-px bg-gold-400"></div>
                         <span class="text-sm font-semibold uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-400">
-                            More from Rapsoltech Intergrated Solutions
+                            More from Rapsoltech Integrated Solutions
                         </span>
                     </div>
                     <a

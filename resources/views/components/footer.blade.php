@@ -5,7 +5,7 @@
     $newsletterErrors = isset($errors) ? $errors->newsletter : new \Illuminate\Support\MessageBag();
 @endphp
 
-<footer class="bg-zinc-900 dark:bg-zinc-950 text-zinc-500 dark:text-zinc-400 transition-colors duration-300">
+<footer class="bg-zinc-900 dark:bg-zinc-950 text-zinc-400 transition-colors duration-300">
     <div class="max-w-7xl mx-auto px-4 md:px-6 border-l border-r border-dashed border-zinc-600 dark:border-zinc-800">
         {{-- ── TOP GRID ── --}}
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 py-14">
@@ -19,14 +19,14 @@
                     class="h-16 w-auto mb-4"
                     loading="lazy"
                 />
-                <p class="text-sm leading-relaxed opacity-50 mb-6 max-w-50">Building world-class consulting services that create lasting results for people and teams.</p>
+                <p class="text-sm leading-relaxed text-zinc-400 mb-6 max-w-60">Dependable IT, practical advice and the supplies, logistics and support services that keep organisations working.</p>
 
                 {{-- Direct contact --}}
                 <ul class="space-y-2 text-sm">
                     <li>
                         <a
                             href="tel:+254103184092"
-                            class="text-zinc-500 hover:text-white transition-colors duration-200"
+                            class="text-zinc-400 hover:text-white transition-colors duration-200"
                         >
                             +254 103 184 092
                         </a>
@@ -40,7 +40,7 @@
             {{-- Navigation --}}
             <div>
                 <h4
-                    class="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-zinc-600 dark:text-zinc-700 mb-5"
+                    class="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-zinc-300 mb-5"
                 >
                     Navigation
                 </h4>
@@ -55,7 +55,7 @@
                         <li>
                             <a
                                 href="{{ $href }}"
-                                class="text-sm text-zinc-500 hover:text-white transition-colors duration-200"
+                                class="text-sm text-zinc-400 hover:text-white transition-colors duration-200"
                             >
                                 {{ $label }}
                             </a>
@@ -67,7 +67,7 @@
             {{-- Legal --}}
             <div>
                 <h4
-                    class="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-zinc-600 dark:text-zinc-700 mb-5"
+                    class="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-zinc-300 mb-5"
                 >
                     Legal
                 </h4>
@@ -80,7 +80,7 @@
                         <li>
                             <a
                                 href="{{ $href }}"
-                                class="text-sm text-zinc-500 hover:text-white transition-colors duration-200"
+                                class="text-sm text-zinc-400 hover:text-white transition-colors duration-200"
                             >
                                 {{ $label }}
                             </a>
@@ -95,7 +95,7 @@
                  they never appear in the contact form's error list. --}}
             <div id="newsletter" class="scroll-mt-20">
                 <h4
-                    class="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-zinc-600 dark:text-zinc-700 mb-5"
+                    class="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-zinc-300 mb-5"
                 >
                     Stay Updated
                 </h4>
@@ -117,7 +117,7 @@
                         </p>
                     </div>
                 @else
-                    <p class="text-sm text-zinc-500 leading-relaxed mb-5">Get updates on new projects and articles delivered to your inbox. No spam.</p>
+                    <p class="text-sm text-zinc-400 leading-relaxed mb-5">Get updates on new projects and articles delivered to your inbox. No spam.</p>
                     <form action="{{ route('newsletter.subscribe') }}" method="POST" class="space-y-2" x-data="{ sending: false }" @submit="sending = true" @pageshow.window="sending = false">
                         @csrf
 
@@ -142,7 +142,7 @@
                             placeholder="your@email.com"
                             autocomplete="email"
                             required
-                            class="w-full px-4 py-2.5 rounded-lg text-sm bg-white/4 border text-zinc-300 placeholder-zinc-600 focus:outline-none focus:border-white/20 transition-colors duration-200
+                            class="w-full px-4 py-2.5 rounded-lg text-sm bg-white/4 border text-zinc-300 placeholder-zinc-400 focus:outline-none focus:border-white/20 transition-colors duration-200
                                 {{ $newsletterErrors->any() ? 'border-red-400/60' : 'border-white/8' }}"
                         />
                         @if ($newsletterErrors->any())
@@ -166,13 +166,13 @@
 
         {{-- ── BOTTOM BAR ── --}}
         <div class="flex flex-col sm:flex-row items-center justify-between gap-4 py-6 border-t border-white/6">
-            <span class="font-mono text-sm text-zinc-500 dark:text-zinc-400">
+            <span class="font-mono text-sm text-zinc-400">
                 &copy; {{ date('Y') }} {{ config('app.name') }}. All rights reserved.
             </span>
             <div class="flex items-center gap-5">
-                <a href="/privacy" class="text-xs text-zinc-500 hover:text-white transition-colors">Privacy</a>
-                <a href="/terms" class="text-xs text-zinc-500 hover:text-white transition-colors">Terms</a>
-                <a href="/cookie-policy" class="text-xs text-zinc-500 hover:text-white transition-colors">Cookies</a>
+                <a href="/privacy" class="text-xs text-zinc-400 hover:text-white transition-colors">Privacy</a>
+                <a href="/terms" class="text-xs text-zinc-400 hover:text-white transition-colors">Terms</a>
+                <a href="/cookie-policy" class="text-xs text-zinc-400 hover:text-white transition-colors">Cookies</a>
             </div>
         </div>
     </div>

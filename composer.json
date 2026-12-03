@@ -2,7 +2,7 @@
     "$schema": "https://getcomposer.org/schema.json",
     "name": "rapsoltech/website",
     "type": "project",
-    "description": "Company website for Rapsoltech Intergrated Solutions.",
+    "description": "Company website for Rapsoltech Integrated Solutions.",
     "keywords": ["rapsoltech", "website"],
     "license": "proprietary",
     "require": {

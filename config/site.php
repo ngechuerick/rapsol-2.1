@@ -7,8 +7,9 @@ return [
     | Social Profiles
     |--------------------------------------------------------------------------
     |
-    | PLACEHOLDERS: these three currently point at each network's home page.
-    | Replace each one with the full address of your own profile, for example
+    | X (Twitter) is the company's real profile. Facebook and LinkedIn still
+    | point at each network's home page: replace them with the full address of
+    | your own profile, for example
     | 'https://www.linkedin.com/company/your-page'. The icons in the footer
     | and on the contact page link to these.
     |
@@ -30,8 +31,24 @@ return [
 
     'google_analytics_id' => env('GOOGLE_ANALYTICS_ID', ''),
 
+    /*
+    |--------------------------------------------------------------------------
+    | WhatsApp
+    |--------------------------------------------------------------------------
+    |
+    | The number the floating WhatsApp button and the contact page open a
+    | chat with, in international format without the plus sign, and the
+    | message that is pre-filled for the visitor.
+    |
+    */
+
+    'whatsapp' => [
+        'number'  => env('WHATSAPP_NUMBER', '254111913060'),
+        'message' => env('WHATSAPP_MESSAGE', 'Hello Rapsoltech, I would like to make an enquiry.'),
+    ],
+
     'socials' => [
-        'twitter'  => 'https://x.com/',
+        'twitter'  => 'https://x.com/rapsoltechcons',
         'facebook' => 'https://www.facebook.com/',
         'linkedin' => 'https://www.linkedin.com/',
     ],

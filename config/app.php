@@ -13,7 +13,7 @@ return [
     |
     */
 
-    'name' => env('APP_NAME', 'Rapsoltech Intergrated Solutions ltd'),
+    'name' => env('APP_NAME', 'Rapsoltech Integrated Solutions Limited'),
 
     /*
     |--------------------------------------------------------------------------

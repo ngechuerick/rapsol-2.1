@@ -161,7 +161,7 @@ class SeoTest extends TestCase
     {
         $schema = $this->schema('/');
 
-        $this->assertSame('Rapsoltech Intergrated Solutions', $schema['Organization']['name']);
+        $this->assertSame('Rapsoltech Integrated Solutions Limited', $schema['Organization']['name']);
         $this->assertSame('+254103184092', $schema['Organization']['telephone']);
         $this->assertSame('KE', $schema['Organization']['address']['addressCountry']);
         $this->assertArrayHasKey('WebSite', $schema);
@@ -212,7 +212,7 @@ class SeoTest extends TestCase
     {
         $html = $this->page('/');
 
-        $this->assertStringContainsString('content="Rapsoltech Intergrated Solutions | Technology &amp; Consulting, Kenya"', $html);
+        $this->assertStringContainsString('content="Rapsoltech Integrated Solutions | IT, Consulting &amp; Supply"', $html);
         $this->assertStringNotContainsString('&amp;amp;', $html);
     }
 }

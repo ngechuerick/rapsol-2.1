@@ -127,7 +127,8 @@ class ContentTest extends TestCase
                 ->assertOk()
                 ->assertDontSee('Human Development Fund')
                 ->assertDontSee('HDF tracked')
-                ->assertDontSee('Excel');
+                ->assertDontSee('Excel sheets')
+                ->assertDontSee('tracked its assets');
         }
     }
 }

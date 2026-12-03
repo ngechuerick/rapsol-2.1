@@ -2,7 +2,7 @@
     resources/views/components/whatsapp-button.blade.php
 
     Floating WhatsApp enquiry button.
-    - Number and prefilled message come from config/services.php
+    - Number and prefilled message come from config/site.php
       (override with WHATSAPP_NUMBER / WHATSAPP_MESSAGE in .env)
     - Sits at z-190, below the cookie banner's z-200, and lifts itself
       above the banner until a cookie choice has been made
@@ -11,8 +11,8 @@
 --}}
 
 @php
-    $waNumber = preg_replace('/\D/', '', config('services.whatsapp.number'));
-    $waMessage = config('services.whatsapp.message');
+    $waNumber = preg_replace('/\D/', '', config('site.whatsapp.number'));
+    $waMessage = config('site.whatsapp.message');
     $waHref = 'https://wa.me/' . $waNumber . '?text=' . rawurlencode($waMessage);
 @endphp
 

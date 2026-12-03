@@ -75,10 +75,10 @@
                                 @click="open = !open"
                                 aria-haspopup="true"
                                 :aria-expanded="open ? 'true' : 'false'"
-                                class="flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-semibold transition-all duration-200
+                                class="flex items-center gap-1.5 relative px-3.5 py-2 text-sm font-semibold transition-colors duration-200 after:absolute after:inset-x-3.5 after:bottom-0.5 after:h-0.5 after:rounded-full after:bg-gold-400 after:origin-left after:transition-transform after:duration-300
                                   {{ $isActive($link)
-                                      ? 'text-zinc-900 dark:text-white bg-zinc-100 dark:bg-zinc-800'
-                                      : 'text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800/60' }}"
+                                      ? 'text-black-pearl-950 after:scale-x-100'
+                                      : 'text-zinc-600 hover:text-black-pearl-950 after:scale-x-0 hover:after:scale-x-100' }}"
                             >
                                 {{ $link['label'] }}
                                 <svg
@@ -114,8 +114,8 @@
                                             href="{{ $child['url'] }}"
                                             class="group flex flex-col gap-0.5 px-3 py-2.5 rounded-lg transition-colors duration-200
                                               {{ request()->is('services/' . $child['slug'])
-                                                  ? 'bg-zinc-100 dark:bg-zinc-800'
-                                                  : 'hover:bg-zinc-100 dark:hover:bg-zinc-800/60' }}"
+                                                  ? 'bg-black-pearl-50 ring-1 ring-black-pearl-200'
+                                                  : 'hover:bg-black-pearl-50/70' }}"
                                         >
                                             <span
                                                 class="text-sm font-semibold text-zinc-900 dark:text-white leading-snug"
@@ -147,10 +147,11 @@
                     @else
                         <a
                             href="{{ $link['route'] }}"
-                            class="px-3.5 py-2 rounded-lg text-sm font-semibold transition-all duration-200
+                            @if ($isActive($link)) aria-current="page" @endif
+                            class="relative px-3.5 py-2 text-sm font-semibold transition-colors duration-200 after:absolute after:inset-x-3.5 after:bottom-0.5 after:h-0.5 after:rounded-full after:bg-gold-400 after:origin-left after:transition-transform after:duration-300
                               {{ $isActive($link)
-                                  ? 'text-zinc-900 dark:text-white bg-zinc-100 dark:bg-zinc-800'
-                                  : 'text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800/60' }}"
+                                  ? 'text-black-pearl-950 after:scale-x-100'
+                                  : 'text-zinc-600 hover:text-black-pearl-950 after:scale-x-0 hover:after:scale-x-100' }}"
                         >
                             {{ $link['label'] }}
                         </a>
@@ -296,8 +297,8 @@
                                 class="flex items-center justify-between px-3 py-2.5 rounded-lg mb-0.5
                                   text-sm font-medium transition-all duration-200
                                   {{ request()->is('services/' . $child['slug'])
-                                      ? 'text-zinc-900 dark:text-white bg-zinc-100 dark:bg-zinc-800'
-                                      : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-50 dark:hover:bg-zinc-800/60' }}"
+                                      ? 'bg-black-pearl-50 ring-1 ring-black-pearl-200'
+                                      : 'hover:bg-black-pearl-50/70' }}"
                             >
                                 {{ $child['label'] }}
                             </a>

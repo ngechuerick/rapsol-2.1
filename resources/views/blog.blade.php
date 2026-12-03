@@ -1,6 +1,6 @@
 @extends ('layouts.app')
-@section ('title', 'Insights | Rapsoltech Intergrated Solutions')
-@section ('description', 'Insights from Rapsoltech Intergrated Solutions on technology strategy, digital transformation and building software for African markets.')
+@section ('title', 'Insights | Rapsoltech Integrated Solutions')
+@section ('description', 'Insights from Rapsoltech Integrated Solutions on technology strategy, digital transformation and building software for African markets.')
 
 @section ('content')
     {{-- ════════════════════════════
@@ -17,7 +17,7 @@
 
         <div class="flex items-center gap-3 mb-7" data-animate>
             <span class="text-sm font-semibold uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-400">
-                Rapsoltech Intergrated Solutions Insights
+                Rapsoltech Integrated Solutions Insights
             </span>
         </div>
 
@@ -35,7 +35,7 @@
                     class="text-lg text-zinc-500 dark:text-zinc-400 leading-relaxed"
                     data-animate
                     data-delay="2"
-                >Practical thinking on technology, consulting, and business from the Rapsoltech Intergrated Solutions team.</p>
+                >Practical thinking on technology, consulting, and business from the Rapsoltech Integrated Solutions team.</p>
             </div>
             <div class="flex flex-col gap-3 lg:items-end" data-animate data-delay="3">
                 <p class="text-sm font-semibold uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-400">Browse by topic</p>

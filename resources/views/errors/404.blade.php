@@ -1,5 +1,5 @@
 @extends ('layouts.app')
-@section ('title', '404: Page Not Found | Rapsoltech Intergrated Solutions')
+@section ('title', '404: Page Not Found | Rapsoltech Integrated Solutions')
 @section ('robots', 'noindex, follow')
 
 @section ('content')

@@ -1,52 +1,45 @@
-<section class="relative border-t border-shark-200 dark:border-shark-800">
-    <div class="absolute -top-1.25 -left-1.25 w-2.5 h-2.5 rotate-45 bg-shark-300 dark:bg-shark-700"></div>
-    <div class="absolute -top-1.25 -right-1.25 w-2.5 h-2.5 rotate-45 bg-shark-300 dark:bg-shark-700"></div>
+{{-- WHERE WE ARE GOING (about page). Text from section 03 of the 2026 company profile. --}}
+<section class="relative border-t border-shark-200">
+    <div class="absolute -top-1.25 -left-1.25 w-2.5 h-2.5 rotate-45 bg-shark-300"></div>
+    <div class="absolute -top-1.25 -right-1.25 w-2.5 h-2.5 rotate-45 bg-shark-300"></div>
 
     <div class="px-7 py-16">
-        <div class="mb-10" data-animate>
-            <div class="flex items-center gap-3 mb-4">
-                <span class="text-sm font-semibold uppercase tracking-[0.2em] text-shark-500 dark:text-shark-400"
-                    >Our Journey</span
-                >
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 mb-10" data-animate>
+            <div class="lg:col-span-6">
+                <p class="font-mono text-xs font-semibold uppercase tracking-[0.15em] text-black-pearl-800 mb-4">2026 to 2050</p>
+                <h2 class="font-display text-3xl md:text-4xl font-bold tracking-tight text-shark-900 leading-tight">Where we are going</h2>
             </div>
-            <h2
-                class="font-display text-3xl md:text-4xl font-bold tracking-tight text-shark-900 dark:text-white leading-tight"
-            >
-                Since 2020
-            </h2>
+            <p class="lg:col-span-6 lg:pt-8 text-base text-shark-600 leading-relaxed">Kenya is our base. Our ambition is the continent and, in time, the world. We will grow in stages, and we intend to earn each stage by doing good work for the clients we already serve.</p>
         </div>
 
-        <div class="relative pl-2">
-            <div
-                class="absolute left-2 top-2 bottom-2 w-0.5 bg-linear-to-b from-gold-400 via-gold-400/40 to-gold-400/10"
-            ></div>
-
+        {{-- Four stages --}}
+        <ol class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-px bg-shark-200 border border-shark-200 rounded-xl overflow-hidden">
             @foreach ([
-                ['2020','Rapsoltech is founded',      'The firm starts in Kenya with a simple aim: technology and advice designed around how local organisations actually work.', false],
-                ['2025','Asset management system','We deliver an asset management system that gives an organisation one reliable register of what it owns, with every asset tagged and staff trained to run it.', false],
-                ['2026','Eight services, one team',   'We now cover software development, design, SEO, AI, consulting and hardware support, and build tailored systems such as job scheduling for cleaning teams and property management.', true],
-            ] as $i => [$year, $title, $desc, $current])
-                <div class="relative pl-9 pb-8 last:pb-0" data-animate data-delay="{{ min($i + 1, 5) }}">
-                    <div
-                        class="absolute -left-2 top-0.5 w-4.5 h-4.5 rounded-full border-4 border-shark-50 dark:border-shark-950 dark:bg-gold-400 z-10 bg-black-pearl-950"
-                    >
-                        {{-- @if ($current)
-                            <div class="absolute inset-0 rounded-full bg-gold-400 animate-ping opacity-40"></div>
-                        @endif --}}
-                    </div>
-                    <div class="text-sm font-bold text-black-pearl-950 dark:text-gold-400 mb-1">
-                        {{ $year }}
-                        @if ($current)
-                            <span
-                                class="ml-2 px-2 py-0.5 rounded-full text-sm font-semibold bg-black-pearl-200 dark:bg-gold-950/40 text-black-pearl-950 dark:text-gold-400"
-                                >Today</span
-                            >
-                        @endif
-                    </div>
-                    <h3 class="font-display font-semibold text-base text-shark-900 dark:text-white mb-1.5">
-                        {{ $title }}
-                    </h3>
-                    <p class="text-sm text-shark-500 dark:text-shark-400 leading-relaxed max-w-lg">{{ $desc }}</p>
+                ['2026 to 2028', 'Kenya first', 'Build a strong client base across Nairobi and neighbouring counties. Strengthen our core services, partner with established technology vendors and put in place the processes and certifications that larger clients expect.'],
+                ['2029 to 2032', 'East Africa', 'Follow our clients into Uganda, Tanzania and Rwanda through local partners, supporting regional offices from Kenya. Add the tax, data protection and procurement knowledge that each market requires.'],
+                ['2033 to 2040', 'Across Africa', 'Extend into West and Southern Africa, starting with markets such as Nigeria, Ghana and South Africa, and add French-speaking teams for francophone clients. Grow specialists in cloud, cybersecurity and data.'],
+                ['2041 to 2050', 'Global delivery', 'Serve clients in Europe, the Middle East and beyond from African delivery centres, offering dedicated engineering and support teams alongside our own software products.'],
+            ] as $i => [$years, $title, $desc])
+                <li class="bg-white p-6" data-animate data-delay="{{ $i + 1 }}">
+                    <p class="font-mono text-xs font-bold uppercase tracking-[0.1em] text-black-pearl-800 mb-3">{{ $years }}</p>
+                    <h3 class="font-display font-bold text-xl text-shark-900 mb-3">{{ $title }}</h3>
+                    <p class="text-sm text-shark-600 leading-relaxed">{{ $desc }}</p>
+                </li>
+            @endforeach
+        </ol>
+
+        {{-- How we will grow --}}
+        <h3 class="font-display font-bold text-xl text-shark-900 mt-12 mb-6" data-animate>How we will grow</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-7">
+            @foreach ([
+                ['Follow our clients', 'As our Kenyan clients expand across borders, we will go with them, so each new market starts with relationships rather than cold calls.'],
+                ['Partner locally', 'In each new country we will work with established local firms that know the market, rather than trying to do everything alone.'],
+                ['Deliver remotely where it makes sense', 'Monitoring, security, software and data services can be delivered from Kenya, which keeps quality consistent and costs fair across markets.'],
+                ['Invest in people', 'Our growth depends on skilled African professionals. We will hire and train young talent, help them gain industry certifications and give them room to lead.'],
+            ] as $i => [$title, $desc])
+                <div class="border-l-2 border-gold-500 pl-5" data-animate data-delay="{{ ($i % 2) + 1 }}">
+                    <h4 class="font-display font-semibold text-base text-shark-900 mb-1.5">{{ $title }}</h4>
+                    <p class="text-sm text-shark-600 leading-relaxed">{{ $desc }}</p>
                 </div>
             @endforeach
         </div>

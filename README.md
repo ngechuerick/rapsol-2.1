@@ -1,4 +1,4 @@
-# Rapsoltech Intergrated Solutions — Website
+# Rapsoltech Integrated Solutions — Website
 
 The company website: Laravel 12, Blade, Tailwind CSS 4, Alpine.js, built with Vite.
 

@@ -1,6 +1,6 @@
 @extends ('layouts.app')
-@section ('title', 'Cookie Policy | Rapsoltech Intergrated Solutions')
-@section ('description', 'Which cookies the Rapsoltech Intergrated Solutions website uses, what each one is for, and how you can accept or decline them.')
+@section ('title', 'Cookie Policy | Rapsoltech Integrated Solutions')
+@section ('description', 'Which cookies the Rapsoltech Integrated Solutions website uses, what each one is for, and how you can accept or decline them.')
 
 @section ('content')
     {{-- HERO --}}
@@ -75,7 +75,7 @@
                 <div
                     class="prose prose-zinc dark:prose-invert max-w-none prose-headings:font-display prose-headings:font-bold prose-headings:tracking-tight prose-h2:text-xl prose-h2:mt-10 prose-h2:mb-3 prose-h2:scroll-mt-24 prose-p:text-zinc-600 dark:prose-p:text-zinc-500 dark:text-zinc-400 prose-p:leading-relaxed prose-p:text-[0.9375rem] prose-a:text-gold-800 dark:prose-a:text-gold-400 dark:prose-a:text-gold-400 prose-a:no-underline hover:prose-a:underline prose-strong:text-zinc-900 dark:prose-strong:text-white prose-ul:text-zinc-600 dark:prose-ul:text-zinc-500 dark:text-zinc-400 prose-li:text-[0.9375rem] prose-table:text-[0.875rem] prose-th:text-zinc-700 dark:prose-th:text-zinc-300 prose-th:bg-zinc-50 dark:prose-th:bg-zinc-900/60 prose-hr:border-zinc-200 dark:prose-hr:border-zinc-800"
                 >
-                    <p>This Cookie Policy explains how <strong>Rapsoltech Intergrated Solutions</strong> ("we", "us", or "our") uses cookies and similar tracking technologies on our website at <strong>rapsoltechconsulting.co.ke</strong>. It should be read alongside our <a href="/privacy">Privacy Policy</a>.</p>
+                    <p>This Cookie Policy explains how <strong>Rapsoltech Integrated Solutions</strong> ("we", "us", or "our") uses cookies and similar tracking technologies on our website at <strong>rapsoltechconsulting.co.ke</strong>. It should be read alongside our <a href="/privacy">Privacy Policy</a>.</p>
 
                     <hr />
 
@@ -254,8 +254,8 @@
                             <a href="mailto:info@rapsoltechconsulting.co.ke">info@rapsoltechconsulting.co.ke</a>
                         </li>
                         <li>
-                            <strong>Post:</strong> Data Protection Officer, Rapsoltech Intergrated Solutions, Westlands,
-                            Nairobi, Kenya
+                            <strong>Post:</strong> Data Protection Officer, Rapsoltech Integrated Solutions Limited, Ruiru,
+                            Kiambu County, Kenya
                         </li>
                     </ul>
                 </div>

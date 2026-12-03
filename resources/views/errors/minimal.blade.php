@@ -9,7 +9,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
-    <title>@yield('title') | Rapsoltech Intergrated Solutions</title>
+    <title>@yield('title') | Rapsoltech Integrated Solutions</title>
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <style>
         * {
@@ -80,7 +80,7 @@
 </head>
 <body>
     <main>
-        <img src="/images/logo-dark.svg" alt="Rapsoltech Intergrated Solutions" width="64" height="64" />
+        <img src="/images/logo-dark.svg" alt="Rapsoltech Integrated Solutions" width="64" height="64" />
         <div class="code">Error @yield('code')</div>
         <h1>@yield('message')</h1>
         <p>@yield('detail', 'Something went wrong on our side. Please try again in a moment, or get in touch if it keeps happening.')</p>

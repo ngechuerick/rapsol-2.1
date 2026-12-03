@@ -1,6 +1,6 @@
 @extends ('layouts.app')
-@section ('title', 'Privacy Policy | Rapsoltech Intergrated Solutions')
-@section ('description', 'How Rapsoltech Intergrated Solutions collects, uses, stores and protects your personal data, and the rights you have over it.')
+@section ('title', 'Privacy Policy | Rapsoltech Integrated Solutions')
+@section ('description', 'How Rapsoltech Integrated Solutions collects, uses, stores and protects your personal data, and the rights you have over it.')
 
 @section ('content')
     {{-- ════════════════════════════
@@ -89,12 +89,12 @@
                 <div
                     class="prose prose-zinc dark:prose-invert max-w-none prose-headings:font-display prose-headings:font-bold prose-headings:tracking-tight prose-h2:text-xl prose-h2:mt-10 prose-h2:mb-3 prose-h2:scroll-mt-24 prose-p:text-zinc-600 dark:prose-p:text-zinc-500 dark:text-zinc-400 prose-p:leading-relaxed prose-p:text-[0.9375rem] prose-a:text-gold-800 dark:prose-a:text-gold-400 dark:prose-a:text-gold-400 prose-a:no-underline hover:prose-a:underline prose-strong:text-zinc-900 dark:prose-strong:text-white prose-ul:text-zinc-600 dark:prose-ul:text-zinc-500 dark:text-zinc-400 prose-li:text-[0.9375rem] prose-hr:border-zinc-200 dark:prose-hr:border-zinc-800"
                 >
-                    <p>Rapsoltech Intergrated Solutions ("Rapsoltech Intergrated Solutions", "we", "us", or "our") is committed to protecting your personal data. This Privacy Policy explains how we collect, use, store, and protect information about you when you use our website at <strong>info@rapsoltechconsulting.co.ke</strong>, engage our services, or contact us. It is written in compliance with Kenya's <strong>Data Protection Act, 2019</strong> and applicable regulations.</p>
+                    <p>Rapsoltech Integrated Solutions ("Rapsoltech Integrated Solutions", "we", "us", or "our") is committed to protecting your personal data. This Privacy Policy explains how we collect, use, store, and protect information about you when you use our website at <strong>info@rapsoltechconsulting.co.ke</strong>, engage our services, or contact us. It is written in compliance with Kenya's <strong>Data Protection Act, 2019</strong> and applicable regulations.</p>
 
                     <hr />
 
                     <h2 id="who-we-are">Who we are</h2>
-                    <p>Rapsoltech Intergrated Solutions is a technology and consulting firm registered in Kenya. Our registered office is located at Westlands, Nairobi, Kenya. We are the data controller for personal data collected through this website and our client engagements.</p>
+                    <p>Rapsoltech Integrated Solutions Limited is a company incorporated in Kenya. Our head office is in Ruiru, Kiambu County, Kenya. We are the data controller for personal data collected through this website and our client engagements.</p>
 
                     <h2 id="information-we-collect">Information we collect</h2>
                     <p>We collect information in the following ways:</p>
@@ -241,8 +241,8 @@
                             <a href="mailto:info@rapsoltechconsulting.co.ke">info@rapsoltechconsulting.co.ke</a>
                         </li>
                         <li>
-                            <strong>Post:</strong> Data Protection Officer, Rapsoltech Intergrated Solutions, Ruiru
-                            Lelani, Kenya
+                            <strong>Post:</strong> Data Protection Officer, Rapsoltech Integrated Solutions Limited, Ruiru,
+                            Kiambu County, Kenya
                         </li>
                         <li><strong>Phone:</strong> +254 103 184 092</li>
                     </ul>

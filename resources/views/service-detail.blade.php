@@ -1,6 +1,7 @@
 @extends ('layouts.app')
 @section ('title', $service['title'] . ' | Rapsoltech')
 @section ('description', \Illuminate\Support\Str::limit($service['short'], 155))
+@section ('og_image', asset('images/photos/' . $service['photo']))
 
 {{-- Structured data: what this service is and where the page sits in the
      site, so search results can show a breadcrumb trail. --}}
@@ -16,6 +17,7 @@
         'name'        => $service['title'],
         'description' => $service['short'],
         'url'         => $pageUrl,
+        'serviceType' => $area['title'],
         'provider'    => ['@id' => $site::url() . '/#organization'],
         'areaServed'  => ['Kenya', 'East Africa'],
     ], $flags) !!}</script>
@@ -31,256 +33,161 @@
 @endpush
 
 @section ('content')
-    {{-- ════════════════════════════
-     HERO
-════════════════════════════ --}}
-    <div class="relative px-7 py-24 overflow-hidden">
-        <div
-            class="absolute inset-0 -z-10 bg-[linear-gradient(rgba(161,161,170,0.14)_1px,transparent_1px),linear-gradient(90deg,rgba(161,161,170,0.14)_1px,transparent_1px)] dark:bg-[linear-gradient(rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.04)_1px,transparent_1px)] bg-size-[40px_40px]"
-        ></div>
-        <div class="absolute -top-1.25 -left-1.25 w-2.5 h-2.5 rotate-45 bg-shark-300 dark:bg-shark-700"></div>
-        <div class="absolute -top-1.25 -right-1.25 w-2.5 h-2.5 rotate-45 bg-shark-300 dark:bg-shark-700"></div>
-        <div class="absolute -bottom-1.25 -left-1.25 w-2.5 h-2.5 rotate-45 bg-shark-300 dark:bg-shark-700"></div>
-        <div class="absolute -bottom-1.25 -right-1.25 w-2.5 h-2.5 rotate-45 bg-shark-300 dark:bg-shark-700"></div>
-
+    {{-- HERO --}}
+    <div class="relative px-7 pt-10 pb-14">
         {{-- Breadcrumb --}}
-        <div class="flex items-center gap-2 mb-8 text-sm text-shark-500 dark:text-shark-400" data-animate>
-            <a href="/services" class="hover:text-shark-700 dark:hover:text-shark-300 transition-colors">Services</a>
-            <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path d="M8.25 4.5l7.5 7.5-7.5 7.5" />
-            </svg>
-            <span class="text-shark-500 dark:text-shark-400">{{ $service['title'] }}</span>
+        <nav class="flex flex-wrap items-center gap-2 text-sm text-shark-600 mb-10" aria-label="Breadcrumb" data-animate>
+            <a href="/" class="hover:text-shark-900 transition-colors">Home</a>
+            <span aria-hidden="true">/</span>
+            <a href="{{ route('services') }}" class="hover:text-shark-900 transition-colors">Services</a>
+            <span aria-hidden="true">/</span>
+            <span class="text-shark-900 font-medium">{{ $service['title'] }}</span>
+        </nav>
+
+        <div class="flex items-center gap-3 mb-6" data-animate>
+            <div class="w-11 h-11 rounded-lg flex items-center justify-center bg-black-pearl-50">
+                <svg class="w-5 h-5 text-black-pearl-800" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                    {!! $service['icon'] !!}
+                </svg>
+            </div>
+            <span class="font-mono text-xs font-semibold uppercase tracking-[0.15em] text-black-pearl-800">{{ $area['title'] }}</span>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-end">
-            <div>
-                {{-- Number + icon --}}
-                <div class="flex items-center gap-4 mb-6" data-animate>
-                    <span class="font-display font-black text-5xl text-shark-200 dark:text-shark-800 leading-none">
-                        {{ $service['num'] }}
-                    </span>
-                    <div
-                        class="w-11 h-11 rounded-xl bg-black-pearl-200 dark:bg-gold-950/40 flex items-center justify-center"
-                    >
-                        <svg
-                            class="w-5 h-5 text-black-pearl-950 dark:text-gold-400"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="1.5"
-                            viewBox="0 0 24 24"
-                        >
-                            {!! $service['icon'] !!}
-                        </svg>
-                    </div>
-                </div>
+        <h1
+            class="font-display text-4xl md:text-5xl font-black leading-[1.08] tracking-tight text-shark-900 mb-6 max-w-3xl"
+            data-animate
+            data-delay="1"
+        >
+            {{ $service['title'] }}
+        </h1>
 
-                <h1
-                    class="font-display text-4xl md:text-5xl font-black leading-[1.1] tracking-tight text-shark-900 dark:text-white mb-6"
-                    data-animate
-                    data-delay="1"
-                >
-                    {{ $service['headline'] }}
-                </h1>
-                <p class="text-lg text-shark-500 dark:text-shark-400 leading-relaxed" data-animate data-delay="2">
-                    {{ $service['intro'] }}
-                </p>
-            </div>
-
-            {{-- Tags --}}
-            <div data-animate data-delay="3">
-                <p class="text-sm font-semibold uppercase tracking-[0.2em] text-shark-500 dark:text-shark-400 mb-4">What's included</p>
-                <div class="flex flex-wrap gap-2">
-                    @foreach ($service['tags'] as $tag)
-                        <span
-                            class="px-3 py-1.5 rounded-lg text-sm font-medium border border-shark-200 dark:border-shark-800 bg-white dark:bg-shark-900/40 text-shark-600 dark:text-shark-400"
-                        >
-                            {{ $tag }}
-                        </span>
-                    @endforeach
-                </div>
-            </div>
-        </div>
+        <p class="text-lg text-shark-600 leading-relaxed max-w-2xl" data-animate data-delay="2">{{ $service['short'] }}</p>
     </div>
-    {{-- ════════════════════════════
-     WHAT WE DELIVER
-════════════════════════════ --}}
-    <div class="relative border-t border-shark-200 dark:border-shark-800">
-        <div class="absolute -top-1.25 -left-1.25 w-2.5 h-2.5 rotate-45 bg-shark-300 dark:bg-shark-700"></div>
-        <div class="absolute -top-1.25 -right-1.25 w-2.5 h-2.5 rotate-45 bg-shark-300 dark:bg-shark-700"></div>
 
-        <div class="px-7 py-16">
-            <div class="flex items-center gap-3 mb-12" data-animate>
-                {{-- <div class="w-8 h-px bg-gold-400"></div> --}}
-                <h2 class="text-sm font-semibold uppercase tracking-[0.2em] text-shark-500 dark:text-shark-400">
-                    What We Deliver
-                </h2>
+    {{-- PHOTO --}}
+    <div class="px-7 pb-14" data-animate>
+        <img
+            src="{{ asset('images/photos/' . $service['photo']) }}"
+            alt="{{ $service['photo_alt'] }}"
+            width="1600"
+            height="528"
+            fetchpriority="high"
+            class="w-full aspect-[16/7] md:aspect-[1600/528] object-cover rounded-2xl border border-shark-200"
+        />
+    </div>
+
+    {{-- THE PROBLEM AND WHAT WE DO ABOUT IT --}}
+    <section class="relative border-t border-shark-200">
+        <div class="absolute -top-1.25 -left-1.25 w-2.5 h-2.5 rotate-45 bg-shark-300 z-10"></div>
+        <div class="absolute -top-1.25 -right-1.25 w-2.5 h-2.5 rotate-45 bg-shark-300 z-10"></div>
+
+        <div class="px-7 py-14 grid grid-cols-1 lg:grid-cols-2 gap-10">
+            <div data-animate>
+                <h2 class="font-mono text-xs font-semibold uppercase tracking-[0.15em] text-shark-600 mb-4">The situation</h2>
+                <p class="font-display text-xl md:text-2xl font-medium text-shark-900 leading-snug">{{ $service['problem'] }}</p>
             </div>
+            <div data-animate data-delay="1">
+                <h2 class="font-mono text-xs font-semibold uppercase tracking-[0.15em] text-black-pearl-800 mb-4">What we do about it</h2>
+                <p class="text-base text-shark-700 leading-relaxed">{{ $service['approach'] }}</p>
+            </div>
+        </div>
+    </section>
 
-            <div
-                class="grid grid-cols-1 md:grid-cols-2 gap-px bg-shark-200 dark:bg-shark-800 border border-shark-200 dark:border-shark-800 rounded-xl overflow-hidden"
-            >
-                @foreach ($service['deliverables'] as $i => $item)
-                    <div
-                        class="bg-white dark:bg-shark-950 p-7 group hover:bg-shark-50 dark:hover:bg-shark-900/60 transition-colors duration-300"
-                        data-animate
-                        data-delay="{{ ($i % 2) + 1 }}"
-                    >
-                        <div
-                            class="w-9 h-9 rounded-lg bg-black-pearl-100 dark:bg-gold-950/30 flex items-center justify-center mb-5 group-hover:bg-black-pearl-200 dark:group-hover:bg-gold-900/40 transition-colors duration-300"
-                        >
-                            <svg class="w-4 h-4 text-black-pearl-950 dark:text-gold-400" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-                                {!! $item['icon'] !!}
+    {{-- WHAT WE PROVIDE / WHAT IT MEANS FOR YOU --}}
+    <section class="relative border-t border-shark-200 bg-shark-50/50">
+        <div class="absolute -top-1.25 -left-1.25 w-2.5 h-2.5 rotate-45 bg-shark-300 z-10"></div>
+        <div class="absolute -top-1.25 -right-1.25 w-2.5 h-2.5 rotate-45 bg-shark-300 z-10"></div>
+
+        <div class="px-7 py-14 grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div class="lg:col-span-7" data-animate>
+                <h2 class="font-display text-2xl md:text-3xl font-bold tracking-tight text-shark-900 mb-7">What we provide</h2>
+                <ul class="space-y-4">
+                    @foreach ($service['provide'] as $item)
+                        <li class="flex items-start gap-3 text-base text-shark-700 leading-relaxed">
+                            <svg class="w-5 h-5 text-gold-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M4.5 12.75l6 6 9-13.5" />
                             </svg>
-                        </div>
-                        <h3 class="font-display font-bold text-base text-shark-900 dark:text-white mb-2">
-                            {{ $item['title'] }}
-                        </h3>
-                        <p class="text-sm text-shark-500 dark:text-shark-400 leading-relaxed">{{ $item['desc'] }}</p>
-                    </div>
-                @endforeach
+                            {{ $item }}
+                        </li>
+                    @endforeach
+                </ul>
+            </div>
+
+            <div class="lg:col-span-5 space-y-4" data-animate data-delay="1">
+                <div class="rounded-xl bg-black-pearl-950 p-7">
+                    <h2 class="font-display text-xl font-bold text-white mb-5">What it means for you</h2>
+                    <ul class="space-y-3.5">
+                        @foreach ($service['benefits'] as $benefit)
+                            <li class="flex items-start gap-3 text-base text-shark-100 leading-snug">
+                                <span class="w-1.5 h-1.5 rounded-full bg-gold-400 shrink-0 mt-2" aria-hidden="true"></span>
+                                {{ $benefit }}
+                            </li>
+                        @endforeach
+                    </ul>
+                </div>
+
+                <div class="rounded-xl border border-shark-200 bg-white p-7">
+                    <h2 class="font-mono text-xs font-semibold uppercase tracking-[0.15em] text-black-pearl-800 mb-3">Suited to</h2>
+                    <p class="text-base text-shark-700 leading-relaxed">{{ $service['suited'] }}</p>
+                </div>
             </div>
         </div>
-    </div>
-    {{-- ════════════════════════════
-     PROCESS STEPS
-════════════════════════════ --}}
-    <div class="relative border-t border-shark-200 dark:border-shark-800 bg-shark-50/50 dark:bg-shark-900/20">
-        <div class="absolute -top-1.25 -left-1.25 w-2.5 h-2.5 rotate-45 bg-shark-300 dark:bg-shark-700"></div>
-        <div class="absolute -top-1.25 -right-1.25 w-2.5 h-2.5 rotate-45 bg-shark-300 dark:bg-shark-700"></div>
+    </section>
 
-        <div class="px-7 py-16">
-            <div class="flex items-center gap-3 mb-3" data-animate>
-                {{-- <div class="w-8 h-px bg-gold-400"></div> --}}
-                <span class="text-sm font-semibold uppercase tracking-[0.2em] text-shark-500 dark:text-shark-400">
-                    Our Process
-                </span>
-            </div>
-            <h2
-                class="font-display text-3xl md:text-4xl font-bold tracking-tight text-shark-900 dark:text-white mb-12"
-                data-animate
-                data-delay="1"
-            >
-                {{ $service['process_title'] }}
-            </h2>
-
-            <div class="relative pl-2">
-                <div
-                    class="absolute left-2 top-2 bottom-2 w-0.5 bg-linear-to-b from-gold-400 via-gold-400/40 to-gold-400/10"
-                ></div>
-
-                @foreach ($service['process'] as $i => $step)
-                    <div class="relative pl-10 pb-10 last:pb-0" data-animate data-delay="{{ min($i + 1, 5) }}">
-                        <div
-                            class="absolute -left-2 top-1 w-4.5 h-4.5 rounded-full border-4 border-shark-50 dark:border-shark-950 bg-black-pearl-900 dark:bg-gold-400 z-10"
-                        ></div>
-                        <div
-                            class="text-sm font-bold text-black-pearl-950 dark:text-gold-400 mb-1 uppercase tracking-wider"
-                        >
-                            Step {{ str_pad($i + 1, 2, '0', STR_PAD_LEFT) }}
-                        </div>
-                        <h3 class="font-display font-bold text-lg text-shark-900 dark:text-white mb-2">
-                            {{ $step['title'] }}
-                        </h3>
-                        <p class="text-sm text-shark-500 dark:text-shark-400 leading-relaxed max-w-2xl">{{ $step['desc'] }}</p>
-                    </div>
-                @endforeach
-            </div>
-        </div>
-    </div>
-    {{-- ════════════════════════════
-     OTHER SERVICES
-════════════════════════════ --}}
-    <div class="relative border-t border-shark-200 dark:border-shark-800">
-        <div class="absolute -top-1.25 -left-1.25 w-2.5 h-2.5 rotate-45 bg-shark-300 dark:bg-shark-700"></div>
-        <div class="absolute -top-1.25 -right-1.25 w-2.5 h-2.5 rotate-45 bg-shark-300 dark:bg-shark-700"></div>
+    {{-- OTHER SERVICES --}}
+    <section class="relative border-t border-shark-200">
+        <div class="absolute -top-1.25 -left-1.25 w-2.5 h-2.5 rotate-45 bg-shark-300 z-10"></div>
+        <div class="absolute -top-1.25 -right-1.25 w-2.5 h-2.5 rotate-45 bg-shark-300 z-10"></div>
 
         <div class="px-7 py-14">
-            <div class="flex items-center justify-between gap-4 mb-8" data-animate>
-                <div class="flex items-center gap-3">
-                    {{-- <div class="w-8 h-px bg-gold-400"></div> --}}
-                    <span class="text-sm font-semibold uppercase tracking-[0.2em] text-shark-500 dark:text-shark-400">
-                        Explore more
-                    </span>
-                </div>
-                <a
-                    href="/services"
-                    class="text-sm font-semibold text-shark-500 dark:text-shark-400 hover:text-shark-900 dark:hover:text-white transition-colors"
-                >
-                    View all services →
-                </a>
+            <div class="flex items-end justify-between gap-4 mb-8" data-animate>
+                <h2 class="font-display text-2xl md:text-3xl font-bold tracking-tight text-shark-900">Often combined with</h2>
+                <a href="{{ route('services') }}" class="text-sm font-semibold text-black-pearl-800 hover:text-black-pearl-950 transition-colors shrink-0">All services</a>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                @foreach ($related as $rel)
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                @foreach ($related as $i => $rel)
                     <a
                         href="{{ route('services.show', $rel['slug']) }}"
-                        class="group border border-shark-200 dark:border-shark-800 rounded-xl p-5 bg-white dark:bg-shark-900/40 dark:hover:border-gold-700 hover:-translate-y-1 transition-all duration-300"
+                        class="group flex flex-col rounded-xl border border-shark-200 bg-white p-6 hover:border-black-pearl-300 hover:-translate-y-1 hover:shadow-md hover:shadow-shark-900/5 transition-all duration-200"
                         data-animate
-                        data-delay="{{ $loop->index + 1 }}"
+                        data-delay="{{ $i + 1 }}"
                     >
-                        <div class="flex items-center gap-3 mb-3">
-                            <div
-                                class="w-8 h-8 rounded-lg bg-shark-100 dark:bg-shark-800 flex items-center justify-center transition-colors duration-300"
-                            >
-                                <svg
-                                    class="w-4 h-4 text-shark-500 dark:text-shark-400 transition-colors"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    stroke-width="1.5"
-                                    viewBox="0 0 24 24"
-                                >
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-10 h-10 rounded-lg flex items-center justify-center bg-black-pearl-50 group-hover:bg-black-pearl-100 transition-colors duration-200">
+                                <svg class="w-5 h-5 text-black-pearl-800" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
                                     {!! $rel['icon'] !!}
                                 </svg>
                             </div>
-                            <span class="text-sm font-bold text-shark-500 dark:text-shark-400">{{ $rel['num'] }}</span>
+                            <span class="font-mono text-xs font-bold text-shark-500">{{ $rel['num'] }}</span>
                         </div>
-                        <h3
-                            class="font-display font-semibold text-sm text-shark-900 dark:text-white mb-2 transition-colors duration-300"
-                        >
-                            {{ $rel['title'] }}
-                        </h3>
-                        <p class="text-sm text-shark-500 dark:text-shark-400 leading-relaxed line-clamp-2">{{ $rel['short'] }}</p>
+                        <h3 class="font-display font-semibold text-lg text-shark-900 leading-snug mb-2">{{ $rel['title'] }}</h3>
+                        <p class="text-sm text-shark-600 leading-relaxed">{{ $rel['short'] }}</p>
                     </a>
                 @endforeach
             </div>
         </div>
-    </div>
-    {{-- ════════════════════════════
-     CTA
-════════════════════════════ --}}
-    <div
-        class="relative border-t border-shark-200 dark:border-shark-800 overflow-hidden bg-shark-900 dark:bg-shark-950"
-    >
-        <div class="relative px-7 py-16 flex flex-col md:flex-row items-center justify-between gap-6" data-animate>
+    </section>
+
+    {{-- CTA --}}
+    <section class="relative border-t border-shark-200 bg-shark-900 overflow-hidden">
+        <div class="relative px-7 py-16 flex flex-col md:flex-row md:items-center md:justify-between gap-6" data-animate>
             <div>
-                <div class="flex items-center gap-3 mb-4">
-                    {{-- <div class="w-8 h-px bg-gold-400"></div> --}}
-                    <span class="text-sm font-semibold uppercase tracking-[0.2em] text-shark-500 dark:text-shark-400">
-                        Ready to get started?
-                    </span>
-                </div>
                 <h2 class="font-display text-2xl md:text-3xl font-black text-white leading-tight">
-                    Let's talk about your<br />{{ Str::lower($service['title']) }} needs.
+                    Tell us what you are working on.
                 </h2>
+                <p class="text-base text-shark-300 mt-2 max-w-xl leading-relaxed">We will listen, ask questions and come back with clear options and costs.</p>
             </div>
-            <div class="flex flex-col sm:flex-row gap-3 shrink-0">
-                <a
-                    href="/contact"
-                    class="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl font-display font-semibold text-sm bg-black-pearl-300 hover:bg-black-pearl-400 text-shark-900 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-black/30"
-                >
-                    Book a free call
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path d="M5 12h14M12 5l7 7-7 7" />
-                    </svg>
-                </a>
-                <a
-                    href="/services"
-                    class="inline-flex items-center gap-2 px-6 py-3 rounded-lg font-display font-semibold text-sm border border-shark-700 hover:border-shark-500 text-shark-300 hover:text-white transition-all duration-200"
-                >
-                    All services
-                </a>
-            </div>
+            <a
+                href="{{ route('contact') }}"
+                class="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl font-display font-semibold text-sm shrink-0 bg-gold-400 hover:bg-gold-300 text-shark-900 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-black/30"
+            >
+                Talk to us
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 12h14M12 5l7 7-7 7" />
+                </svg>
+            </a>
         </div>
-    </div>
+    </section>
 
 @endsection

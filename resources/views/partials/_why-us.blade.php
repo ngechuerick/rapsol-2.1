@@ -1,80 +1,76 @@
-{{-- WHY US SECTION
+{{-- WHY WORK WITH US (home page)
 
-     Four promises about how a project with us runs, one per stage. They are
-     commitments a client can hold us to rather than numbers, so keep them
-     true: change the wording here if the way we work changes. --}}
-<section id="why-us" class="relative border-t border-shark-200 dark:border-shark-800 overflow-hidden">
-    <div class="absolute -top-1.25 -left-1.25 w-2.5 h-2.5 rotate-45 bg-shark-300 dark:bg-shark-700 z-10"></div>
-    <div class="absolute -top-1.25 -right-1.25 w-2.5 h-2.5 rotate-45 bg-shark-300 dark:bg-shark-700 z-10"></div>
+     The six commitments from the 2026 company profile, word for word. They
+     are promises a client can hold us to, so only change them here if the
+     profile changes. --}}
+<section id="why-us" class="relative border-t border-shark-200 overflow-hidden">
+    <div class="absolute -top-1.25 -left-1.25 w-2.5 h-2.5 rotate-45 bg-shark-300 z-10"></div>
+    <div class="absolute -top-1.25 -right-1.25 w-2.5 h-2.5 rotate-45 bg-shark-300 z-10"></div>
 
     <div class="px-7 pt-16 pb-16">
         {{-- Header --}}
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 mb-12" data-animate>
             <div class="lg:col-span-7">
-                <p class="font-mono text-xs font-semibold uppercase tracking-[0.15em] text-black-pearl-950 dark:text-gold-400 mb-5">Why Rapsoltech</p>
-                <h2
-                    class="font-display text-3xl md:text-5xl font-bold tracking-tight text-shark-900 dark:text-white leading-[1.08]"
-                >
-                    You deal with the people<br class="hidden md:block" />
-                    doing the work.
+                <p class="font-mono text-xs font-semibold uppercase tracking-[0.15em] text-black-pearl-950 mb-5">Why work with us</p>
+                <h2 class="font-display text-3xl md:text-5xl font-bold tracking-tight text-shark-900 leading-[1.08]">
+                    One team, accountable<br class="hidden md:block" />
+                    for the result.
                 </h2>
             </div>
             <div class="lg:col-span-5 lg:pt-10">
-                <p class="text-base text-shark-600 dark:text-shark-400 leading-relaxed">Projects go wrong in the gap between whoever sold the idea and whoever has to build it. We keep both in one team, here in Kenya, and that team answers to you from the first call until long after launch.</p>
+                <p class="text-base text-shark-600 leading-relaxed">Many organisations end up managing several suppliers at once, and when something breaks, nobody sees the whole picture. We built Rapsoltech to change that. These are the commitments we make to every client.</p>
             </div>
         </div>
 
-        {{-- Four promises --}}
-        <div
-            class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-shark-200 dark:border-shark-800"
-        >
+        {{-- People at work: the helpdesk and the data desk --}}
+        <div class="grid grid-cols-1 sm:grid-cols-5 gap-4 mb-12" data-animate>
+            <img
+                src="{{ asset('images/photos/managed-it-support.jpg') }}"
+                alt="A support technician wearing a headset at a helpdesk"
+                width="1600"
+                height="528"
+                loading="lazy"
+                class="sm:col-span-3 w-full h-56 md:h-72 object-cover rounded-2xl border border-shark-200"
+            />
+            <img
+                src="{{ asset('images/photos/data-analytics-ai.jpg') }}"
+                alt="An analyst reviewing dashboards on two monitors"
+                width="1600"
+                height="528"
+                loading="lazy"
+                class="sm:col-span-2 w-full h-56 md:h-72 object-cover rounded-2xl border border-shark-200"
+            />
+        </div>
+
+        {{-- Six commitments --}}
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border-t border-l border-shark-200">
             @foreach ([
-                [
-                    'when'  => 'Before you sign',
-                    'title' => 'A clear scope and a clear price',
-                    'desc'  => 'You get a written proposal that says what will be built, by when, and what it costs. Nothing starts until you have agreed to it.',
-                ],
-                [
-                    'when'  => 'While we build',
-                    'title' => 'You see it as it grows',
-                    'desc'  => 'We work in short cycles and show you working software at the end of each one, so you can change direction early instead of at the end.',
-                ],
-                [
-                    'when'  => 'At handover',
-                    'title' => 'Your team can run it',
-                    'desc'  => 'Every project ends with training and documentation, so the people who use the system every day can run it without calling us.',
-                ],
-                [
-                    'when'  => 'After launch',
-                    'title' => 'We stay on call',
-                    'desc'  => 'A 90-day support window follows every launch. After that, keep us on a maintenance retainer or take it fully in-house. Your choice.',
-                ],
-            ] as $i => $promise)
-                <div
-                    class="p-7 border-r border-b border-shark-200 dark:border-shark-800 bg-white/60 dark:bg-shark-900/20"
-                    data-animate
-                    data-delay="{{ $i + 1 }}"
-                >
-                    <p class="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-black-pearl-700 dark:text-gold-400 mb-4">{{ $promise['when'] }}</p>
-                    <h3 class="font-display font-bold text-lg text-shark-900 dark:text-white leading-snug mb-3">
-                        {{ $promise['title'] }}
-                    </h3>
-                    <p class="text-sm text-shark-600 dark:text-shark-400 leading-relaxed">{{ $promise['desc'] }}</p>
+                ['One accountable partner', 'Technology, consulting, supply and logistics under one roof. When a job involves several of them, you make one call and we coordinate the rest.'],
+                ['Clear and dependable', 'Agreed response times, named contacts and regular updates. You will always know who is handling your request and what happens next.'],
+                ['Practical innovation', 'We use cloud platforms, automation and AI where they make work easier or cheaper, and we explain them in plain language.'],
+                ['Local understanding', 'We know the Kenyan business environment: KRA systems, M-Pesa, the Data Protection Act, public procurement rules, unreliable power and the realities of working across counties.'],
+                ['Value for money', 'We recommend what fits your needs and budget, quote transparently and look for savings in licensing, cloud and supply costs.'],
+                ['In it for the long term', 'We judge our success by how long clients stay with us. We grow when our clients grow, so we build services that expand as their needs change.'],
+            ] as $i => [$title, $desc])
+                <div class="p-7 border-r border-b border-shark-200 bg-white/60" data-animate data-delay="{{ ($i % 3) + 1 }}">
+                    <p class="font-mono text-xs font-bold text-black-pearl-800 mb-4">0{{ $i + 1 }}</p>
+                    <h3 class="font-display font-bold text-lg text-shark-900 leading-snug mb-3">{{ $title }}</h3>
+                    <p class="text-sm text-shark-600 leading-relaxed">{{ $desc }}</p>
                 </div>
             @endforeach
         </div>
 
-        {{-- Close --}}
-        <div
-            class="mt-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5"
-            data-animate
-        >
-            <p class="font-display text-xl md:text-2xl font-semibold text-shark-900 dark:text-white leading-snug max-w-2xl">Tell us what you are trying to fix. The first conversation is free and commits you to nothing.</p>
+        {{-- Our promise --}}
+        <div class="mt-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5" data-animate>
+            <div class="max-w-2xl">
+                <p class="font-display text-xl md:text-2xl font-semibold text-shark-900 leading-snug">Integrated Solutions. Reliable Results.</p>
+                <p class="text-base text-shark-600 leading-relaxed mt-2">Our tagline is a promise we expect to be held to. Every job is delivered by people who take ownership of the result.</p>
+            </div>
             <a
-                href="/contact"
+                href="{{ route('contact') }}"
                 class="inline-flex items-center gap-2 px-6 py-3 rounded-lg font-display font-semibold text-sm shrink-0 bg-black-pearl-900 text-white hover:bg-black-pearl-800 hover:-translate-y-0.5 hover:shadow-md hover:shadow-shark-900/10 transition-all duration-200"
             >
-                Book a call
+                Talk to us
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M5 12h14M12 5l7 7-7 7" />
                 </svg>

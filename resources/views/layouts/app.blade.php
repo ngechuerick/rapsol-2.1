@@ -120,7 +120,7 @@
     @php
         $metaDescription = trim($__env->yieldContent(
             'description',
-            'Rapsoltech Intergrated Solutions is a Kenyan technology and consulting firm. We build business systems and advise the organisations that run on them.',
+            'Rapsoltech Integrated Solutions is a Kenyan technology and consulting firm. We build business systems and advise the organisations that run on them.',
         ));
         $metaTitle = trim($__env->yieldContent('title', config('app.name')));
         $metaImage = trim($__env->yieldContent('og_image', asset('images/rapsoltech.jpg')));

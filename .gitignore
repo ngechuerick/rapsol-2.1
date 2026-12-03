@@ -24,3 +24,5 @@ Homestead.json
 Homestead.yaml
 Thumbs.db
 /deploy/out
+/deploy/out-php81
+/deploy/php81/site

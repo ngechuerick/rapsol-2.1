@@ -2,249 +2,402 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-
 class ServicesController extends Controller
 {
     /**
-     * All 8 services, single source of truth.
-     * Edit content here and it reflects on both
-     * the index page and individual service pages.
+     * The five areas the services are organised into, in the order they are
+     * shown. The wording follows the 2026 company profile. Each has a photo
+     * (in public/images/photos) shown beside it on the home page.
+     */
+    public static function areas(): array
+    {
+        return [
+            'technology' => [
+                'title' => 'Technology and Digital',
+                'desc'  => 'The core of what we do: the systems, networks and software that organisations run on.',
+                'photo' => 'software-development.jpg',
+                'photo_alt' => 'Developers working together at a laptop showing code',
+            ],
+            'consulting' => [
+                'title' => 'Business Consulting',
+                'desc'  => 'Independent advice and hands-on training that help organisations make good decisions and carry them through.',
+                'photo' => 'consulting.jpg',
+                'photo_alt' => 'A team in discussion around a meeting room table',
+            ],
+            'procurement' => [
+                'title' => 'Procurement and Supply',
+                'desc'  => 'The right equipment and supplies at fair prices, delivered on time and properly documented.',
+                'photo' => 'procurement-supply.jpg',
+                'photo_alt' => 'A man unpacking delivery boxes',
+            ],
+            'logistics' => [
+                'title' => 'Logistics and Operations',
+                'desc'  => 'Moving goods and managing fleets, stock and assets with control and visibility at every step.',
+                'photo' => 'logistics-fleet.jpg',
+                'photo_alt' => 'Two lorries on a highway',
+            ],
+            'corporate' => [
+                'title' => 'Corporate and Institutional Support',
+                'desc'  => 'The everyday services that keep offices, institutions and events running smoothly.',
+                'photo' => 'corporate-support.jpg',
+                'photo_alt' => 'An audience at a conference watching a speaker on stage',
+            ],
+        ];
+    }
+
+    /**
+     * All eleven services, keyed by slug. This one list drives the services
+     * page, every service page, the navbar menu, the home page cards, the
+     * contact form's tick-boxes and the sitemap.
+     *
+     * Each service has:
+     *   num, slug, area, title
+     *   short     one or two sentences; also the search-engine description
+     *   problem   the situation the client is in
+     *   approach  what we do about it
+     *   provide   "What we provide"
+     *   benefits  "What it means for you"
+     *   suited    who it is for
+     *   icon      SVG path(s) for a 24x24 outline icon
+     *   photo     file in public/images/photos (licensed stock photography)
+     *   photo_alt what the photo shows, for screen readers
      */
     public static function allServices(): array
     {
+        $services = [
+            [
+                'slug'  => 'managed-it-support',
+                'area'  => 'technology',
+                'title' => 'Managed IT Support and Maintenance',
+                'short' => 'A helpdesk and IT team for a predictable monthly fee. We look after your computers, users and systems, and fix problems before they spread.',
+                'problem'  => 'When a laptop will not start on the morning of a board meeting, or email stops working during month-end closing, work stops with it. Many organisations cannot justify a full IT department, but they still need people who know their systems, answer quickly and fix problems before they spread.',
+                'approach' => 'Our managed IT service gives you that team for a predictable monthly fee. We look after your computers, users and systems, and we keep proper records so that nothing depends on one person\'s memory.',
+                'provide' => [
+                    'Helpdesk support by phone, email and WhatsApp, with remote assistance and on-site visits',
+                    'Preventive maintenance, repairs and upgrades for laptops, desktops, printers and servers',
+                    'Microsoft 365 and Google Workspace set-up, licensing, email security and user accounts',
+                    'Updates, antivirus and device monitoring so that problems are caught early',
+                    'Backup and recovery for files, email and key business systems',
+                    'A register of your hardware and software, with warranty and licence tracking',
+                    'Laptop and account set-up for new staff, and secure handover when people leave',
+                    'A monthly report on support requests, risks and recommended improvements',
+                ],
+                'benefits' => [
+                    'Fewer interruptions and faster fixes',
+                    'A fixed monthly cost you can budget for',
+                    'Clear records of what you own and what it costs',
+                    'One number to call for every IT problem',
+                ],
+                'suited' => 'Small and medium-sized offices, schools, clinics, NGOs and branch networks that need proper IT support without a full in-house department.',
+                'icon'  => '<path d="M9 17.25v1.007a3 3 0 0 1-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0 1 15 18.257V17.25m6-12V15a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 15V5.25m18 0A2.25 2.25 0 0 0 18.75 3H5.25A2.25 2.25 0 0 0 3 5.25m18 0V12a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 12V5.25"/>',
+                'photo' => 'managed-it-support.jpg',
+                'photo_alt' => 'A support technician wearing a headset at a helpdesk',
+            ],
+            [
+                'slug'  => 'networks-cloud-infrastructure',
+                'area'  => 'technology',
+                'title' => 'Networks, Cloud and ICT Infrastructure',
+                'short' => 'Networks, internet links and cloud services designed for local conditions: unreliable power, patchy connectivity and running costs that must stay under control.',
+                'problem'  => 'Slow Wi-Fi, a server tucked under someone\'s desk and a single internet line that drops during every power cut are common problems. Each of them costs staff time and puts data at risk.',
+                'approach' => 'We design, install and maintain the networks, internet links and cloud services your systems run on, planned for local conditions: unreliable power, patchy connectivity in some areas and the need to keep running costs under control.',
+                'provide' => [
+                    'Site surveys, network design and structured cabling',
+                    'Wired and wireless networks, switches, routers and firewalls',
+                    'Connections between branches, secure remote access and backup internet links that switch over automatically',
+                    'Power protection, including UPS sizing and backup power for critical equipment',
+                    'Server rooms and racks that are tidy, labelled and documented',
+                    'Cloud migration and hosting on Microsoft Azure, AWS or Google Cloud, or in Kenyan data centres where data must stay in the country',
+                    'Cloud cost reviews that keep monthly bills in line with real use',
+                    'Monitoring, maintenance and support once everything is running',
+                ],
+                'benefits' => [
+                    'Reliable connections across offices and branches',
+                    'Systems that keep working through power and internet outages',
+                    'Room to grow without rebuilding from scratch',
+                    'Cloud spending you can predict and control',
+                ],
+                'suited' => 'New offices and relocations, organisations with several branches, schools and campuses, warehouses, and any organisation moving its systems to the cloud.',
+                'icon'  => '<path d="M8.288 15.038a5.25 5.25 0 0 1 7.424 0M5.106 11.856c3.807-3.808 9.98-3.808 13.788 0M1.924 8.674c5.565-5.565 14.587-5.565 20.152 0M12.53 18.22l-.53.53-.53-.53a.75.75 0 0 1 1.06 0Z"/>',
+                'photo' => 'networks-cloud.jpg',
+                'photo_alt' => 'A technician testing network cables in a cabinet',
+            ],
+            [
+                'slug'  => 'cybersecurity-data-protection',
+                'area'  => 'technology',
+                'title' => 'Cybersecurity and Data Protection',
+                'short' => 'We fix security weaknesses in a sensible order and help you meet Kenya\'s Data Protection Act, 2019 without burying your team in paperwork.',
+                'problem'  => 'Many security incidents start with something ordinary: a convincing phishing email, a reused password, an unpatched computer or a lost laptop. At the same time, Kenya\'s Data Protection Act, 2019 requires organisations that handle personal data to protect it properly and, in many cases, to register with the Office of the Data Protection Commissioner.',
+                'approach' => 'We help you fix these weaknesses in a sensible order, starting with the risks most likely to hurt you, and meet your legal obligations without burying your team in paperwork.',
+                'provide' => [
+                    'Security assessments and vulnerability scans for networks, websites and systems',
+                    'Penetration testing carried out with qualified specialists',
+                    'Set-up and monitoring of firewalls, email protection and endpoint security',
+                    'Multi-factor authentication and access control for staff and systems',
+                    'Data Protection Act compliance: data mapping, gap assessments, privacy notices, policies and support with registration',
+                    'Data protection impact assessments for new systems and projects',
+                    'Staff awareness training and simulated phishing exercises',
+                    'Incident response support covering containment, recovery and lessons learned',
+                ],
+                'benefits' => [
+                    'Lower risk of fraud, data loss and downtime',
+                    'Evidence of compliance for regulators, donors and auditors',
+                    'Staff who recognise threats and know how to respond',
+                    'A clear, prioritised plan for security spending',
+                ],
+                'suited' => 'Organisations that hold customer, patient, student or financial data, including SACCOs, microfinance institutions, clinics, schools, NGOs and online businesses.',
+                'icon'  => '<path d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z"/>',
+                'photo' => 'cybersecurity.jpg',
+                'photo_alt' => 'Two engineers reviewing systems beside server racks',
+            ],
+            [
+                'slug'  => 'software-web-app-development',
+                'area'  => 'technology',
+                'title' => 'Software, Web and App Development',
+                'short' => 'Websites, applications and integrations built around how you actually operate, connected to M-Pesa, KRA eTIMS and the systems Kenyan businesses rely on.',
+                'problem'  => 'Many organisations still run important work on spreadsheets, paper forms and WhatsApp groups. That works until the business grows, a key person leaves or the auditors ask for records. The right software removes repetitive work and gives you information you can trust.',
+                'approach' => 'We design and build websites, applications and integrations around how your organisation actually operates, and we connect them to the payment and tax systems that Kenyan businesses rely on.',
+                'provide' => [
+                    'Fast, secure websites that are easy to update',
+                    'Custom web and mobile applications for operations, sales, field teams and customers',
+                    'M-Pesa integration through Safaricom\'s Daraja API for STK Push, paybill, till and bulk payments, with automatic reconciliation',
+                    'KRA eTIMS set-up and integration for invoicing, point-of-sale and billing systems, with KRA-approved integrators where required',
+                    'USSD, SMS and WhatsApp services for customers, members and field agents',
+                    'Microsoft Power Apps and workflow automation for internal processes',
+                    'Integration between accounting, ERP, CRM, payment and reporting systems',
+                    'Graphic design for brands and marketing materials',
+                    'Testing, hosting, maintenance and support after launch',
+                ],
+                'benefits' => [
+                    'Less manual work and fewer errors',
+                    'Faster payments and cleaner reconciliation',
+                    'Systems your staff and customers find easy to use',
+                    'Well-documented software you can build on',
+                ],
+                'suited' => 'Businesses replacing manual processes, SACCOs and lenders, retailers and distributors, schools, NGOs and start-ups building digital products.',
+                'icon'  => '<path d="M17.25 6.75 22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3-4.5 16.5"/>',
+                'photo' => 'software-development.jpg',
+                'photo_alt' => 'Developers working together at a laptop showing code',
+            ],
+            [
+                'slug'  => 'business-systems-asset-management',
+                'area'  => 'technology',
+                'title' => 'Business Systems and Asset Management',
+                'short' => 'Know what you own, where it is and who is using it. Asset tagging and tracking, stock control, and ERP, HR and payroll systems set up for Kenya.',
+                'problem'  => 'Knowing what you own, where it is and who is using it sounds simple. For an organisation with hundreds of laptops, vehicles and pieces of equipment spread across several sites, it rarely is. The same is true of stock, staff records and payroll. Without the right systems, managers spend their time chasing information instead of using it.',
+                'approach' => 'We implement and support the systems that give you that visibility, from asset tagging and tracking to full ERP, HR and payroll platforms.',
+                'provide' => [
+                    'Asset tagging with barcode or QR labels, physical verification and a clean asset register',
+                    'Asset management software for tracking, assignment, maintenance and depreciation',
+                    'Fleet management systems for vehicle tracking, fuel, servicing and driver records',
+                    'Inventory and stock control for stores, warehouses and shops',
+                    'ERP implementation and support, including Odoo, Microsoft Dynamics 365 Business Central and Sage',
+                    'HR and payroll systems set up for Kenyan statutory deductions such as PAYE, NSSF, SHIF and the Affordable Housing Levy',
+                    'CRM systems for sales and customer service teams',
+                    'Data migration, user training and ongoing support',
+                ],
+                'benefits' => [
+                    'An accurate, audit-ready view of assets and stock',
+                    'Less loss, theft and idle equipment',
+                    'Payroll and statutory returns you can rely on',
+                    'Decisions based on current information',
+                ],
+                'suited' => 'Organisations with many assets or sites, NGOs accounting for donor-funded equipment, schools and hospitals, distributors and growing companies that have outgrown spreadsheets.',
+                'icon'  => '<path d="M9.568 3H5.25A2.25 2.25 0 0 0 3 5.25v4.318c0 .597.237 1.17.659 1.591l9.581 9.581c.699.699 1.78.872 2.607.33a18.095 18.095 0 0 0 5.223-5.223c.542-.827.369-1.908-.33-2.607L11.16 3.66A2.25 2.25 0 0 0 9.568 3Z"/><path d="M6 6h.008v.008H6V6Z"/>',
+                'photo' => 'business-systems.jpg',
+                'photo_alt' => 'A warehouse worker checking stock on a tablet',
+            ],
+            [
+                'slug'  => 'data-analytics-ai',
+                'area'  => 'technology',
+                'title' => 'Data, Analytics and AI',
+                'short' => 'Turn the data you already have into dashboards and reports people use, with AI applied carefully where it saves real time.',
+                'problem'  => 'Many organisations already collect plenty of data in their accounting, sales, HR and programme systems. The difficulty is bringing it together quickly enough to act on it. Reports arrive late, departments quote different numbers and decisions end up resting on instinct.',
+                'approach' => 'We help you turn the data you already have into reports and tools that people use, and we apply artificial intelligence carefully, where it saves real time and where your data can be handled responsibly.',
+                'provide' => [
+                    'Dashboards in Power BI and similar tools for management, finance, sales and programmes',
+                    'Data warehouses and automated pipelines that bring separate systems together',
+                    'Automated regulatory, board and donor reporting',
+                    'Monitoring and evaluation data systems for NGOs and development programmes',
+                    'Forecasting and analysis for sales, stock and cash flow',
+                    'AI assistants for customer service on WhatsApp and the web, in English and Kiswahili',
+                    'Document processing that reads invoices, forms and identity documents automatically',
+                    'Data governance, quality checks and responsible AI policies',
+                ],
+                'benefits' => [
+                    'One set of numbers across departments',
+                    'Reports that update themselves instead of being rebuilt each month',
+                    'Earlier warning of problems and opportunities',
+                    'AI that is useful, safe and suited to your data',
+                ],
+                'suited' => 'Management teams, finance departments, NGOs with reporting obligations, lenders, retailers and distributors, and any organisation holding data it does not yet use.',
+                'icon'  => '<path d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z"/>',
+                'photo' => 'data-analytics-ai.jpg',
+                'photo_alt' => 'An analyst reviewing dashboards on two monitors',
+            ],
+            [
+                'slug'  => 'business-technology-consulting',
+                'area'  => 'consulting',
+                'title' => 'Business and Technology Consulting',
+                'short' => 'Advice on which system to buy, how to redesign a process and how to run a project. We recommend what suits you, even when it is not something we sell.',
+                'problem'  => 'Growth brings decisions that are hard to get right alone: which system to buy, how to redesign a process, whether to build or outsource, and how to run a project that touches every department. Good advice at the start costs far less than fixing a poor decision later.',
+                'approach' => 'Our consultants work alongside your team to understand the problem, test the options and plan realistic next steps. We recommend what suits you, even when it is not something we sell, and we declare any commercial interest.',
+                'provide' => [
+                    'IT strategy and digital transformation roadmaps',
+                    'Business process review and improvement',
+                    'Operations advisory to reduce cost, delay and waste',
+                    'Financial management and internal controls advisory',
+                    'Technology selection, tender specifications and vendor evaluation',
+                    'Project management and project office support for system rollouts',
+                    'Change management that helps staff adopt new ways of working',
+                    'Technology due diligence for investors and partners',
+                    'Business continuity and risk planning',
+                ],
+                'benefits' => [
+                    'Decisions based on evidence rather than sales pitches',
+                    'Projects that stay closer to time and budget',
+                    'Processes that are simpler to run and to audit',
+                    'A plan your board and staff understand',
+                ],
+                'suited' => 'Boards and senior management, growing SMEs, NGOs and donor-funded programmes, public institutions and investors.',
+                'icon'  => '<path d="M12 18v-5.25m0 0a6.01 6.01 0 0 0 1.5-.189m-1.5.189a6.01 6.01 0 0 1-1.5-.189m3.75 7.478a12.06 12.06 0 0 1-4.5 0m3.75 2.383a14.406 14.406 0 0 1-3 0M14.25 18v-.192c0-.983.658-1.823 1.508-2.316a7.5 7.5 0 1 0-7.517 0c.85.493 1.509 1.333 1.509 2.316V18"/>',
+                'photo' => 'consulting.jpg',
+                'photo_alt' => 'A team in discussion around a meeting room table',
+            ],
+            [
+                'slug'  => 'training-capacity-building',
+                'area'  => 'consulting',
+                'title' => 'Training and Capacity Building',
+                'short' => 'Practical training for your staff, at your premises or online, using your own systems and examples wherever we can.',
+                'problem'  => 'New systems only pay off when people know how to use them. Skills gaps also show up in quieter ways: staff who avoid the new software, managers who cannot read a dashboard and teams who click on phishing links.',
+                'approach' => 'We design practical training for your staff and deliver it at your premises or online, using your own systems and examples wherever we can.',
+                'provide' => [
+                    'Digital skills training, from computer basics to advanced Microsoft 365, Excel and Google Workspace',
+                    'End-user training for new ERP, CRM, payroll and asset systems',
+                    'Cybersecurity and data protection awareness for all staff',
+                    'Data and reporting skills, including Excel and Power BI',
+                    'Briefings for leaders on technology, AI and digital risk',
+                    'Project management and process improvement training',
+                    'Training of trainers, so that your own champions can support colleagues',
+                    'Training needs assessments, course materials and certificates of participation',
+                ],
+                'benefits' => [
+                    'Faster adoption of new systems',
+                    'Fewer errors and support calls',
+                    'Confident, more productive staff',
+                    'Skills that stay in your organisation',
+                ],
+                'suited' => 'Organisations rolling out new systems, HR and learning teams, NGOs building the capacity of partners, schools and public institutions.',
+                'icon'  => '<path d="M4.26 10.147a60.438 60.438 0 0 0-.491 6.347A48.62 48.62 0 0 1 12 20.904a48.62 48.62 0 0 1 8.232-4.41 60.46 60.46 0 0 0-.491-6.347m-15.482 0a50.636 50.636 0 0 0-2.658-.813A59.906 59.906 0 0 1 12 3.493a59.903 59.903 0 0 1 10.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.717 50.717 0 0 1 12 13.489a50.702 50.702 0 0 1 7.74-3.342M6.75 15a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm0 0v-3.675A55.378 55.378 0 0 1 12 8.443m-7.007 11.55A5.981 5.981 0 0 0 6.75 15.75v-1.5"/>',
+                'photo' => 'training.jpg',
+                'photo_alt' => 'Colleagues concentrating at computers during a training session',
+            ],
+            [
+                'slug'  => 'procurement-supply',
+                'area'  => 'procurement',
+                'title' => 'Procurement and Supply',
+                'short' => 'We help you specify what you need, source it from reliable suppliers at fair prices and deliver it on time, with the paperwork your auditors require.',
+                'problem'  => 'Buying equipment and supplies takes more time than most organisations expect: specifications, quotations, approvals, follow-ups and deliveries that arrive late or incomplete. Get it wrong and you end up with laptops that cannot run your software, or supplies that fail inspection.',
+                'approach' => 'We take that work off your hands. We help you specify what you need, source it from reliable suppliers at fair prices and deliver it on time, with the paperwork your finance and audit teams require.',
+                'provide' => [
+                    'ICT equipment, including laptops, desktops, servers, printers, networking equipment and accessories',
+                    'Office equipment, furniture and consumables',
+                    'General and specialised supplies for institutions and projects',
+                    'Supplier sourcing, comparison of quotations and price negotiation',
+                    'Specification advice so that purchases match how they will be used',
+                    'Support with tenders, framework agreements and scheduled orders',
+                    'Delivery, installation and set-up of equipment',
+                    'Delivery notes, warranties and records ready for audit',
+                ],
+                'benefits' => [
+                    'Time saved on sourcing and follow-up',
+                    'Equipment that fits its purpose and your budget',
+                    'Records that satisfy auditors and donors',
+                    'One supplier accountable from order to installation',
+                ],
+                'suited' => 'Companies, NGOs and projects, schools, hospitals and public institutions that buy regularly or need a supplier they can trust with a specific project.',
+                'icon'  => '<path d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z"/>',
+                'photo' => 'procurement-supply.jpg',
+                'photo_alt' => 'A man unpacking delivery boxes',
+            ],
+            [
+                'slug'  => 'logistics-fleet-operations',
+                'area'  => 'logistics',
+                'title' => 'Logistics, Fleet and Operations',
+                'short' => 'We help you plan and control your logistics, combining hands-on coordination on the ground with the technology to see what is happening.',
+                'problem'  => 'Getting goods and equipment where they need to be, on time and intact, takes careful planning. Vehicles sit idle or break down, deliveries are hard to track, and stock goes missing somewhere between the warehouse and the customer.',
+                'approach' => 'We help you plan and control your logistics, combining hands-on coordination on the ground with the technology to see what is happening.',
+                'provide' => [
+                    'Transport for goods and equipment through vetted transport partners or your own fleet',
+                    'Logistics coordination for projects, distributions and events',
+                    'Warehousing and distribution support',
+                    'Fleet management covering vehicle tracking, fuel monitoring, servicing schedules and driver records',
+                    'Inventory and asset support, including stock counts and reconciliations',
+                    'Route planning and delivery scheduling',
+                    'Reports on delivery times, costs and vehicle use',
+                ],
+                'benefits' => [
+                    'Deliveries that arrive when promised',
+                    'Lower fuel, maintenance and loss costs',
+                    'Up-to-date visibility of vehicles and stock',
+                    'Less time spent chasing drivers and deliveries',
+                ],
+                'suited' => 'Distributors and manufacturers, NGOs running relief or programme distributions, organisations with vehicle fleets and projects that move equipment between counties.',
+                'icon'  => '<path d="M8.25 18.75a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 0 1-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 0 0-3.213-9.193 2.056 2.056 0 0 0-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 0 0-10.026 0 1.106 1.106 0 0 0-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12"/>',
+                'photo' => 'logistics-fleet.jpg',
+                'photo_alt' => 'Two lorries on a highway',
+            ],
+            [
+                'slug'  => 'corporate-institutional-support',
+                'area'  => 'corporate',
+                'title' => 'Corporate and Institutional Support',
+                'short' => 'The support services that keep offices, institutions and events running well: supplies, event set-up, cleaning and trained support staff.',
+                'problem'  => 'Behind every well-run office, conference and institution are dozens of everyday tasks: supplies to restock, venues to prepare, equipment to set up and spaces to keep clean. Together they shape how clients, staff and visitors experience your organisation.',
+                'approach' => 'We provide the support services that keep offices, institutions and events running well, to the same standard at every site.',
+                'provide' => [
+                    'Corporate supplies, including stationery, branded items, consumables and pantry supplies',
+                    'Conference and event support: venue preparation, audio-visual and IT set-up, registration and coordination on the day',
+                    'Institutional procurement support: recurring orders, stores management and supplier contracts for schools, hospitals and public bodies',
+                    'Outsourced operational support for administrative and facility tasks',
+                    'Office, commercial and industrial cleaning, window cleaning and post-construction site clearance',
+                    'Trained support staff on flexible contracts',
+                ],
+                'benefits' => [
+                    'Well-organised offices and professional events',
+                    'Fewer suppliers to manage',
+                    'Support that scales up or down with your needs',
+                    'Consistent standards across sites',
+                ],
+                'suited' => 'Corporate offices, NGOs and development partners, government and public institutions, schools, hospitals and event organisers.',
+                'icon'  => '<path d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m3-6H15m-1.5 3H15m-1.5 3H15M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21"/>',
+                'photo' => 'corporate-support.jpg',
+                'photo_alt' => 'An audience at a conference watching a speaker on stage',
+            ],
+        ];
+
+        $out = [];
+        foreach ($services as $i => $service) {
+            $out[$service['slug']] = ['num' => str_pad((string) ($i + 1), 2, '0', STR_PAD_LEFT)] + $service;
+        }
+
+        return $out;
+    }
+
+    /**
+     * Addresses of service pages from before the 2026 profile, and the page
+     * that replaced each. Old links and search results are sent on with a
+     * permanent redirect instead of landing on "page not found".
+     */
+    public static function retiredSlugs(): array
+    {
         return [
-            'app-development' => [
-                'num'           => '01',
-                'slug'          => 'app-development',
-                'title'         => 'Application & System Development',
-                'short'         => 'We architect and build secure, maintainable web and mobile applications that support growth, reduce operational risk, and adapt as your product evolves.',
-                'headline'      => 'Build with confidence. Ship with clarity.',
-                'intro'         => 'We architect and build secure, maintainable applications that support growth, reduce operational risk, and adapt as your product evolves. Our engineering prioritises clarity, performance, and long-term sustainability.',
-                'tags'          => ['Web Applications', 'Mobile Apps (iOS & Android)', 'REST & GraphQL APIs', 'ERP & CRM Systems', 'E-Commerce Platforms', 'System Integration'],
-                'icon'          => '<path d="M17.25 6.75 22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3-4.5 16.5"/>',
-                'deliverables'  => [
-                    ['title' => 'Web & Platform Development', 'desc' => 'Reliable, scalable websites and digital platforms built for performance, usability, and long-term business growth.',
-                     'icon' => '<path d="M12 21a9.004 9.004 0 0 0 8.716-6.747M12 21a9.004 9.004 0 0 1-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 0 1 7.843 4.582M12 3a8.997 8.997 0 0 0-7.843 4.582m15.686 0A11.953 11.953 0 0 1 12 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0 1 21 12c0 .778-.099 1.533-.284 2.253"/>'],
-                    ['title' => 'Mobile App Development', 'desc' => 'Native and cross-platform mobile applications for iOS and Android, from prototype to app store deployment.',
-                     'icon' => '<path d="M10.5 1.5H8.25A2.25 2.25 0 0 0 6 3.75v16.5a2.25 2.25 0 0 0 2.25 2.25h7.5A2.25 2.25 0 0 0 18 20.25V3.75a2.25 2.25 0 0 0-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 8.25h3"/>'],
-                    ['title' => 'Backend Systems & APIs', 'desc' => 'Secure, scalable backend systems and APIs that power your platform, enable smooth integrations, and support reliable data flow.',
-                     'icon' => '<path d="M5.25 14.25h13.5m-13.5 0a3 3 0 0 1-3-3m3 3a3 3 0 1 0 6 0m-6 0H3m16.5 0a3 3 0 0 0 3-3m-3 3a3 3 0 1 1-6 0m6 0h1.5m-7.5 0V5.625"/>'],
-                    ['title' => 'ERP, CRM & System Integration', 'desc' => 'Connect your tools and processes. We implement and integrate enterprise systems that reduce manual work and unify your data.',
-                     'icon' => '<path d="M13.5 16.875h3.375m0 0h3.375m-3.375 0V13.5m0 3.375v3.375M6 10.5h2.25a2.25 2.25 0 0 0 2.25-2.25V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v2.25A2.25 2.25 0 0 0 6 10.5Zm0 9.75h2.25A2.25 2.25 0 0 0 10.5 18v-2.25a2.25 2.25 0 0 0-2.25-2.25H6a2.25 2.25 0 0 0-2.25 2.25V18A2.25 2.25 0 0 0 6 20.25Zm9.75-9.75H18a2.25 2.25 0 0 0 2.25-2.25V6A2.25 2.25 0 0 0 18 3.75h-2.25A2.25 2.25 0 0 0 13.5 6v2.25a2.25 2.25 0 0 0 2.25 2.25Z"/>'],
-                ],
-                'process_title' => 'How we build your product',
-                'process'       => [
-                    ['title' => 'Discovery & Requirements', 'desc' => 'We gather and analyse business requirements, user needs, and system constraints to create a clear technical roadmap aligned with your goals.'],
-                    ['title' => 'Architecture & Design', 'desc' => 'We design scalable, secure, and efficient system architectures, creating wireframes, data structures, and technical specifications before a line of code is written.'],
-                    ['title' => 'Development & Implementation', 'desc' => 'Iterative sprints with regular demos. We build robust applications using best practices, integrating backend logic, APIs, and frontend interfaces.'],
-                    ['title' => 'Testing & Quality Assurance', 'desc' => 'Rigorous automated and manual testing across devices and environments ensures your product is stable, secure, and production-ready.'],
-                    ['title' => 'Deployment & Ongoing Support', 'desc' => 'Smooth go-live with a 90-day hypercare window, full documentation, and optional ongoing maintenance retainers.'],
-                ],
-            ],
-
-            'seo' => [
-                'num'           => '02',
-                'slug'          => 'seo',
-                'title'         => 'Search Engine Optimisation',
-                'short'         => 'We design SEO strategies that improve discoverability, attract qualified traffic, and convert intent into demand through technical and content-led approaches.',
-                'headline'      => 'Be found by the right people at the right time.',
-                'intro'         => 'We design SEO strategies that improve discoverability, attract qualified traffic, and convert intent into demand. Our approach blends technical SEO, content strategy, and performance analysis to drive sustainable growth rather than short-term spikes.',
-                'tags'          => ['Technical SEO Audit', 'Keyword Strategy', 'On-Page Optimisation', 'Link Building', 'Local SEO', 'SEO Analytics'],
-                'icon'          => '<path d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z"/>',
-                'deliverables'  => [
-                    ['title' => 'Technical SEO Audit', 'desc' => 'A deep technical review of your website: crawlability, site speed, structured data, Core Web Vitals, and mobile performance.',
-                     'icon' => '<path d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 0 0 2.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 0 0-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75 2.25 2.25 0 0 0-.1-.664m-5.8 0A2.251 2.251 0 0 1 13.5 2.25H15"/>'],
-                    ['title' => 'Keyword & Content Strategy', 'desc' => 'We identify the terms your ideal clients search for and build a content strategy that positions you as the authority in your space.',
-                     'icon' => '<path d="M3.75 9.776c.112-.017.227-.026.344-.026h15.812c.117 0 .232.009.344.026m-16.5 0a2.25 2.25 0 0 0-1.883 2.542l.857 6a2.25 2.25 0 0 0 2.227 1.932H19.05a2.25 2.25 0 0 0 2.227-1.932l.857-6a2.25 2.25 0 0 0-1.883-2.542m-16.5 0V6A2.25 2.25 0 0 1 6 3.75h3.879a1.5 1.5 0 0 1 1.06.44l2.122 2.12a1.5 1.5 0 0 0 1.06.44H18A2.25 2.25 0 0 1 20.25 9v.776"/>'],
-                    ['title' => 'On-Page Optimisation', 'desc' => 'Optimising every page for search intent: titles, meta descriptions, heading structure, internal linking, and schema markup.',
-                     'icon' => '<path d="M17.25 6.75 22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3-4.5 16.5"/>'],
-                    ['title' => 'Monthly Reporting & Analysis', 'desc' => 'Clear, jargon-free monthly reports showing rankings, traffic, conversions, and the specific actions we took to move the needle.',
-                     'icon' => '<path d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z"/>'],
-                ],
-                'process_title' => 'How we grow your organic visibility',
-                'process'       => [
-                    ['title' => 'SEO Audit & Baseline', 'desc' => 'We benchmark your current rankings, traffic, and technical health to understand exactly where you stand and where the biggest opportunities are.'],
-                    ['title' => 'Strategy & Keyword Mapping', 'desc' => 'We build a data-driven keyword strategy mapped to your buyer journey, identifying high-intent terms that convert, not just drive traffic.'],
-                    ['title' => 'On-Site & Technical Fixes', 'desc' => 'We implement all technical and on-page improvements, fixing what holds you back and optimising what will push you forward.'],
-                    ['title' => 'Content Creation & Outreach', 'desc' => 'We create authoritative content and earn quality backlinks that signal to Google that you\'re the trusted answer.'],
-                    ['title' => 'Monitor, Report & Iterate', 'desc' => 'SEO is ongoing. We monitor rankings monthly, report clearly, and continuously refine based on what the data tells us.'],
-                ],
-            ],
-
-            'ai-integration' => [
-                'num'           => '03',
-                'slug'          => 'ai-integration',
-                'title'         => 'AI Integration',
-                'short'         => 'We develop and integrate AI-powered solutions that optimise processes, surface actionable insights, and deliver intelligent experiences your users will notice.',
-                'headline'      => 'Put AI to work, intelligently.',
-                'intro'         => 'We develop and integrate AI-powered solutions that optimise processes, surface actionable insights, and enhance user experiences. We focus on practical AI: solutions that solve real business problems, not technology for its own sake.',
-                'tags'          => ['Machine Learning Models', 'NLP & Chatbots', 'Predictive Analytics', 'Process Automation', 'Computer Vision', 'AI Strategy'],
-                'icon'          => '<path d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09ZM18.259 8.715 18 9.75l-.259-1.035a3.375 3.375 0 0 0-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 0 0 2.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 0 0 2.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 0 0-2.456 2.456Z"/>',
-                'deliverables'  => [
-                    ['title' => 'AI Strategy & Readiness Assessment', 'desc' => 'We evaluate your data maturity, business processes, and infrastructure to identify where AI will have the greatest practical impact.',
-                     'icon' => '<path d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/>'],
-                    ['title' => 'Intelligent Automation (RPA + AI)', 'desc' => 'Automate repetitive processes using AI-powered workflows, freeing your team for higher-value work and reducing errors.',
-                     'icon' => '<path d="m3.75 13.5 10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75Z"/>'],
-                    ['title' => 'Predictive Analytics & BI', 'desc' => 'Machine learning models that forecast demand, detect anomalies, and surface insights buried in your business data.',
-                     'icon' => '<path d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z"/>'],
-                    ['title' => 'NLP, Chatbots & Conversational AI', 'desc' => 'Intelligent chatbots and virtual assistants that understand natural language and handle customer queries around the clock.',
-                     'icon' => '<path d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 0 1-2.555-.337A5.972 5.972 0 0 1 5.41 20.97a5.969 5.969 0 0 1-.474-.065 4.48 4.48 0 0 0 .978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25Z"/>'],
-                ],
-                'process_title' => 'How we integrate AI into your business',
-                'process'       => [
-                    ['title' => 'Discovery & Use Case Identification', 'desc' => 'We map your workflows and data to identify the highest-value AI opportunities, prioritised by ROI and feasibility.'],
-                    ['title' => 'Data Assessment & Preparation', 'desc' => 'Good AI needs good data. We audit your data sources, clean and structure them, and establish the pipelines needed for model training.'],
-                    ['title' => 'Model Development & Integration', 'desc' => 'We build, train, and integrate AI models into your existing systems: APIs, dashboards, or embedded directly in your product.'],
-                    ['title' => 'Testing, Validation & Bias Review', 'desc' => 'Every model is tested rigorously against real-world scenarios, validated for accuracy, and reviewed for unintended bias before deployment.'],
-                    ['title' => 'Monitoring & Continuous Improvement', 'desc' => 'AI models drift over time. We monitor performance, retrain models as needed, and continuously improve accuracy post-launch.'],
-                ],
-            ],
-
-            'ui-ux-design' => [
-                'num'           => '04',
-                'slug'          => 'ui-ux-design',
-                'title'         => 'UI/UX Design & Research',
-                'short'         => 'We research, prototype, and design interfaces that are intuitive, accessible, and aligned with user and business goals. Design that is intentional and measurable.',
-                'headline'      => 'Design that works. Not just looks.',
-                'intro'         => 'We research, prototype, and design interfaces that are intuitive, accessible, and aligned with user and business goals. Our process ensures design is not subjective; it is intentional, evidence-based, and measurable.',
-                'tags'          => ['User Research', 'Wireframing', 'Prototyping', 'Usability Testing', 'Design Systems', 'Accessibility'],
-                'icon'          => '<path d="M9.53 16.122a3 3 0 0 0-5.78 1.128 2.25 2.25 0 0 1-2.4 2.245 4.5 4.5 0 0 0 8.4-2.245c0-.399-.078-.78-.22-1.128Zm0 0a15.998 15.998 0 0 0 3.388-1.62m-5.043-.025a15.994 15.994 0 0 1 1.622-3.395m3.42 3.42a15.995 15.995 0 0 0 4.764-4.648l3.876-5.814a1.151 1.151 0 0 0-1.597-1.597L14.146 6.32a15.996 15.996 0 0 0-4.649 4.763m3.42 3.42a6.776 6.776 0 0 0-3.42-3.42"/>',
-                'deliverables'  => [
-                    ['title' => 'User Research & Interviews', 'desc' => 'We speak directly with your users (interviews, surveys, and contextual inquiry) to understand their real needs, frustrations, and mental models.',
-                     'icon' => '<path d="M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 8.986 8.986 0 0 0 3.74.477m.94-3.197a5.971 5.971 0 0 0-.94 3.197M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z"/>'],
-                    ['title' => 'Wireframing & Prototyping', 'desc' => 'Low and high-fidelity prototypes that validate concepts fast, before a single line of production code is written.',
-                     'icon' => '<path d="M9.53 16.122a3 3 0 0 0-5.78 1.128 2.25 2.25 0 0 1-2.4 2.245 4.5 4.5 0 0 0 8.4-2.245c0-.399-.078-.78-.22-1.128Zm0 0a15.998 15.998 0 0 0 3.388-1.62m-5.043-.025a15.994 15.994 0 0 1 1.622-3.395m3.42 3.42a15.995 15.995 0 0 0 4.764-4.648l3.876-5.814a1.151 1.151 0 0 0-1.597-1.597L14.146 6.32a15.996 15.996 0 0 0-4.649 4.763m3.42 3.42a6.776 6.776 0 0 0-3.42-3.42"/>'],
-                    ['title' => 'UI Design & Design Systems', 'desc' => 'Pixel-perfect visual design with a documented component library and design system, ensuring consistency at every scale.',
-                     'icon' => '<path d="M4.098 19.902a3.75 3.75 0 0 0 5.304 0l6.401-6.402M6.75 21A3.75 3.75 0 0 1 3 17.25V4.125C3 3.504 3.504 3 4.125 3h5.25c.621 0 1.125.504 1.125 1.125v4.072M6.75 21a3.75 3.75 0 0 0 3.75-3.75V8.197M6.75 21h13.125c.621 0 1.125-.504 1.125-1.125v-5.25c0-.621-.504-1.125-1.125-1.125h-4.072M10.5 8.197l2.88-2.88c.438-.439 1.15-.439 1.59 0l3.712 3.713c.44.44.44 1.152 0 1.59l-2.879 2.88M6.75 17.25h.008v.008H6.75v-.008Z"/>'],
-                    ['title' => 'Usability Testing & Iteration', 'desc' => 'We test designs with real users, measure task completion and satisfaction, and iterate until the experience is genuinely excellent.',
-                     'icon' => '<path d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/>'],
-                ],
-                'process_title' => 'Our design process',
-                'process'       => [
-                    ['title' => 'Discover & Define', 'desc' => 'User interviews, competitive analysis, and stakeholder workshops to define the problem space clearly before any design begins.'],
-                    ['title' => 'Information Architecture', 'desc' => 'Sitemaps, user flows, and content structure: the invisible skeleton that makes navigation feel effortless.'],
-                    ['title' => 'Wireframing & Concept Design', 'desc' => 'Low-fidelity wireframes explore layout and flow. Reviewed with stakeholders before moving to visual design.'],
-                    ['title' => 'Visual Design & Prototyping', 'desc' => 'High-fidelity designs in Figma, complete with interactions and transitions that communicate the full intended experience.'],
-                    ['title' => 'Test, Refine & Handoff', 'desc' => 'Usability testing with real users, refinements based on findings, and developer-ready handoff with annotated specs.'],
-                ],
-            ],
-
-            'asset-management' => [
-                'num'           => '05',
-                'slug'          => 'asset-management',
-                'title'         => 'Asset Management',
-                'short'         => 'Disciplined, data-driven portfolio management to grow and protect your wealth across East Africa, from real estate and equities to alternative investments.',
-                'headline'      => 'Grow and protect what matters most.',
-                'intro'         => 'Disciplined, data-driven portfolio management to grow and protect your wealth across East Africa and beyond. From real estate and equities to alternative investments, we manage what matters, with rigour and transparency.',
-                'tags'          => ['Portfolio Construction', 'Real Estate Advisory', 'Risk Management', 'Alternative Investments', 'Wealth Planning', 'Reporting'],
-                'icon'          => '<path d="M2.25 18.75a60.07 60.07 0 0 1 15.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 0 1 3 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 0 0-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 0 1-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 0 0 3 15h-.75"/>',
-                'deliverables'  => [
-                    ['title' => 'Portfolio Construction & Review', 'desc' => 'We build diversified portfolios aligned to your risk tolerance, return objectives, and investment horizon, reviewed quarterly.',
-                     'icon' => '<path d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z"/>'],
-                    ['title' => 'Real Estate Asset Advisory', 'desc' => 'Independent advisory on property acquisition, valuation, development feasibility, and portfolio optimisation across East Africa.',
-                     'icon' => '<path d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21"/>'],
-                    ['title' => 'Risk Assessment & Management', 'desc' => 'Comprehensive risk analysis identifying concentration risk, market exposure, currency risk, and liquidity constraints in your portfolio.',
-                     'icon' => '<path d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z"/>'],
-                    ['title' => 'Investor Reporting & Dashboards', 'desc' => 'Clear, professional investor reports and real-time dashboards that give you and your stakeholders full visibility into performance.',
-                     'icon' => '<path d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z"/><path d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/>'],
-                ],
-                'process_title' => 'How we manage your assets',
-                'process'       => [
-                    ['title' => 'Investment Policy Statement', 'desc' => 'We define your objectives, risk tolerance, return targets, constraints, and liquidity needs in a formal IPS that guides every decision.'],
-                    ['title' => 'Portfolio Construction', 'desc' => 'Asset allocation across equity, fixed income, real estate, and alternatives, diversified and optimised for your specific profile.'],
-                    ['title' => 'Active Monitoring', 'desc' => 'Continuous monitoring of market conditions, portfolio drift, and individual holdings with proactive rebalancing when needed.'],
-                    ['title' => 'Quarterly Review & Reporting', 'desc' => 'Detailed quarterly performance reports, benchmark comparisons, and face-to-face reviews with your dedicated advisor.'],
-                    ['title' => 'Strategic Adjustments', 'desc' => 'As your circumstances change (income, tax, family, or market conditions) we adapt your strategy to stay aligned with your goals.'],
-                ],
-            ],
-
-            'tech-consulting' => [
-                'num'           => '06',
-                'slug'          => 'tech-consulting',
-                'title'         => 'Technology Consulting',
-                'short'         => 'Strategic technology advisory to navigate digital transformation with confidence: cloud architecture, cybersecurity, systems integration, and IT governance.',
-                'headline'      => 'Navigate technology with confidence.',
-                'intro'         => 'Strategic technology advisory to help organisations navigate digital transformation. From cloud migration and cybersecurity to IT governance and systems integration, we provide the expertise your team needs to make better technology decisions.',
-                'tags'          => ['Digital Transformation', 'Cloud Architecture', 'Cybersecurity', 'IT Governance', 'Systems Integration', 'Technology Roadmap'],
-                'icon'          => '<path d="M9 17.25v1.007a3 3 0 0 1-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0 1 15 18.257V17.25m6-12V15a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 15V5.25m18 0A2.25 2.25 0 0 0 18.75 3H5.25A2.25 2.25 0 0 0 3 5.25m18 0V12a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 12V5.25"/>',
-                'deliverables'  => [
-                    ['title' => 'Digital Transformation Strategy', 'desc' => 'A structured roadmap for modernising your technology stack, processes, and culture, sequenced to minimise disruption and maximise ROI.',
-                     'icon' => '<path d="M15.59 14.37a6 6 0 0 1-5.84 7.38v-4.8m5.84-2.58a14.98 14.98 0 0 0 6.16-12.12A14.98 14.98 0 0 0 9.631 8.41m5.96 5.96a14.926 14.926 0 0 1-5.841 2.58m-.119-8.54a6 6 0 0 0-7.381 5.84h4.8m2.581-5.84a14.927 14.927 0 0 0-2.58 5.84m2.699 2.7c-.103.021-.207.041-.311.06a15.09 15.09 0 0 1-2.448-2.448 14.9 14.9 0 0 1 .06-.312m-2.24 2.39a4.493 4.493 0 0 0-1.757 4.306 4.493 4.493 0 0 0 4.306-1.758M16.5 9a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0Z"/>'],
-                    ['title' => 'Cloud Architecture & Migration', 'desc' => 'Cloud strategy, architecture design, and managed migration, whether moving to AWS, Google Cloud, Azure, or a hybrid approach.',
-                     'icon' => '<path d="M2.25 15a4.5 4.5 0 0 0 4.5 4.5H18a3.75 3.75 0 0 0 1.332-7.257 3 3 0 0 0-3.758-3.848 5.25 5.25 0 0 0-10.233 2.33A4.502 4.502 0 0 0 2.25 15Z"/>'],
-                    ['title' => 'Cybersecurity Assessment', 'desc' => 'Vulnerability assessments, penetration testing, security architecture review, and a prioritised remediation roadmap.',
-                     'icon' => '<path d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z"/>'],
-                    ['title' => 'IT Governance & Policy', 'desc' => 'Frameworks, policies, and governance structures that align IT with business strategy, from ITIL implementation to board-level reporting.',
-                     'icon' => '<path d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 0 0 2.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 0 0-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75 2.25 2.25 0 0 0-.1-.664m-5.8 0A2.251 2.251 0 0 1 13.5 2.25H15"/>'],
-                ],
-                'process_title' => 'How we advise on technology',
-                'process'       => [
-                    ['title' => 'Current State Assessment', 'desc' => 'A thorough review of your existing technology landscape: systems, infrastructure, skills, processes, and vendor relationships.'],
-                    ['title' => 'Gap Analysis & Opportunity Mapping', 'desc' => 'We identify the gaps between where you are and where you need to be, and map specific technology interventions to business outcomes.'],
-                    ['title' => 'Roadmap & Business Case', 'desc' => 'A phased technology roadmap with clear priorities, effort estimates, and a business case for each initiative.'],
-                    ['title' => 'Implementation Support', 'desc' => 'We stay involved through execution, reviewing vendor proposals, overseeing delivery, and ensuring the strategy translates to real outcomes.'],
-                    ['title' => 'Review & Governance', 'desc' => 'Regular technology governance reviews to keep the roadmap current as your business and the technology landscape evolve.'],
-                ],
-            ],
-
-            'business-consulting' => [
-                'num'           => '07',
-                'slug'          => 'business-consulting',
-                'title'         => 'Business Consulting',
-                'short'         => 'Strategic business guidance to unlock growth, improve operations, and make better decisions, from financial modelling and M&A to market entry and SME scale-up.',
-                'headline'      => 'Strategy that translates to results.',
-                'intro'         => 'Strategic business guidance to unlock growth, improve operations, and make better decisions. From financial modelling and M&A advisory to market entry strategy and SME scale-up programmes, we combine analytical rigour with practical execution.',
-                'tags'          => ['Business Strategy', 'Financial Modelling', 'M&A Advisory', 'Market Entry', 'Operational Improvement', 'SME Scale-Up'],
-                'icon'          => '<path d="M3.75 3v11.25A2.25 2.25 0 0 0 6 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0 1 18 16.5h-2.25m-7.5 0h7.5m-7.5 0-1 3m8.5-3 1 3m0 0 .5 1.5m-.5-1.5h-9.5m0 0-.5 1.5"/>',
-                'deliverables'  => [
-                    ['title' => 'Corporate Strategy', 'desc' => 'Competitive analysis, strategic options evaluation, and a clear strategic plan that aligns leadership and directs resources effectively.',
-                     'icon' => '<path d="M3.75 3v11.25A2.25 2.25 0 0 0 6 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0 1 18 16.5h-2.25m-7.5 0h7.5m-7.5 0-1 3m8.5-3 1 3m0 0 .5 1.5m-.5-1.5h-9.5m0 0-.5 1.5"/>'],
-                    ['title' => 'Financial Modelling & Valuation', 'desc' => 'Three-statement models, DCF valuations, scenario analysis, and board-ready financial presentations for investors and lenders.',
-                     'icon' => '<path d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z"/>'],
-                    ['title' => 'M&A & Transaction Advisory', 'desc' => 'Buy-side and sell-side M&A support, from target identification and due diligence to deal structuring and post-merger integration.',
-                     'icon' => '<path d="M7.5 21 3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5"/>'],
-                    ['title' => 'Operational Improvement', 'desc' => 'Process mapping, bottleneck identification, and redesign of key operational processes to reduce cost and improve throughput.',
-                     'icon' => '<path d="m3.75 13.5 10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75Z"/>'],
-                ],
-                'process_title' => 'How we approach business consulting',
-                'process'       => [
-                    ['title' => 'Diagnostic & Situation Analysis', 'desc' => 'We start with deep listening: stakeholder interviews, financial analysis, and market research to build a clear picture of your situation.'],
-                    ['title' => 'Problem Definition & Framing', 'desc' => 'We define the core strategic challenge precisely. A well-framed problem is half solved.'],
-                    ['title' => 'Options Development & Analysis', 'desc' => 'We develop a range of strategic options, evaluate each against your criteria, and model the financial implications.'],
-                    ['title' => 'Recommendation & Roadmap', 'desc' => 'A clear recommendation with supporting rationale, an implementation roadmap, and the change management considerations.'],
-                    ['title' => 'Implementation Support', 'desc' => 'We don\'t just hand over a slide deck. We stay engaged through implementation, tracking progress and adapting the plan as reality unfolds.'],
-                ],
-            ],
-
-            'hardware-consulting' => [
-                'num'           => '08',
-                'slug'          => 'hardware-consulting',
-                'title'         => 'Hardware Consulting & Maintenance',
-                'short'         => 'End-to-end hardware advisory, from infrastructure procurement and network setup to preventive maintenance and on-site support across your organisation.',
-                'headline'      => 'Infrastructure that works. Support when it matters.',
-                'intro'         => 'End-to-end hardware consulting and maintenance, from infrastructure procurement and network design to scheduled preventive maintenance and rapid on-site support. We keep your systems running so your team can focus on what they do best.',
-                'tags'          => ['Infrastructure Design', 'Hardware Procurement', 'Network Setup', 'Preventive Maintenance', 'On-Site Support', 'Asset Tracking'],
-                'icon'          => '<path d="M5.25 14.25h13.5m-13.5 0a3 3 0 0 1-3-3m3 3a3 3 0 1 0 6 0m-6 0H3m16.5 0a3 3 0 0 0 3-3m-3 3a3 3 0 1 1-6 0m6 0h1.5m-7.5 0V5.625m0 8.625a3 3 0 0 1-3-3V5.625m6 8.625V5.625m0 8.625a3 3 0 0 0 3-3V5.625M9.75 5.625A2.625 2.625 0 0 1 12.375 3h-.75A2.625 2.625 0 0 1 14.25 5.625m-4.5 0h4.5"/>',
-                'deliverables'  => [
-                    ['title' => 'Infrastructure Assessment & Design', 'desc' => 'We assess your current infrastructure, identify gaps and risks, and design a fit-for-purpose solution covering servers, networking, and workstations.',
-                     'icon' => '<path d="M9 17.25v1.007a3 3 0 0 1-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0 1 15 18.257V17.25m6-12V15a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 15V5.25m18 0A2.25 2.25 0 0 0 18.75 3H5.25A2.25 2.25 0 0 0 3 5.25m18 0V12a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 12V5.25"/>'],
-                    ['title' => 'Hardware Procurement Advisory', 'desc' => 'Vendor-neutral procurement guidance. We recommend the right equipment at the right price, and manage the procurement process on your behalf.',
-                     'icon' => '<path d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z"/>'],
-                    ['title' => 'Network Setup & Configuration', 'desc' => 'LAN, WAN, Wi-Fi, and VPN setup for offices of any size, including firewall configuration, VLAN segmentation, and remote access.',
-                     'icon' => '<path d="M12 21a9.004 9.004 0 0 0 8.716-6.747M12 21a9.004 9.004 0 0 1-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 0 1 7.843 4.582M12 3a8.997 8.997 0 0 0-7.843 4.582m15.686 0A11.953 11.953 0 0 1 12 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0 1 21 12c0 .778-.099 1.533-.284 2.253"/>'],
-                    ['title' => 'Preventive Maintenance & Support', 'desc' => 'Scheduled maintenance contracts to keep your hardware performing reliably, plus priority on-site response when issues arise.',
-                     'icon' => '<path d="M11.42 15.17 17.25 21A2.652 2.652 0 0 0 21 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 1 1-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 0 0 4.486-6.336l-3.276 3.277a3.004 3.004 0 0 1-2.25-2.25l3.276-3.276a4.5 4.5 0 0 0-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085m-1.745 1.437L5.909 7.5H4.5L2.25 3.75l1.5-1.5L7.5 4.5v1.409l4.26 4.26m-1.745 1.437 1.745-1.437m6.615 8.206L15.75 15.75"/>'],
-                ],
-                'process_title' => 'How we support your hardware needs',
-                'process'       => [
-                    ['title' => 'Site Survey & Audit', 'desc' => 'A physical audit of your existing hardware, network topology, and infrastructure, identifying risks, redundancy gaps, and upgrade priorities.'],
-                    ['title' => 'Design & Specification', 'desc' => 'We produce a detailed infrastructure design and equipment specification tailored to your organisation\'s size, usage patterns, and budget.'],
-                    ['title' => 'Procurement & Delivery', 'desc' => 'Vendor management, pricing negotiation, order management, and coordinated delivery. You get the right equipment at the right time.'],
-                    ['title' => 'Installation & Configuration', 'desc' => 'Professional on-site installation, configuration, testing, and staff orientation, with zero disruption to your operations.'],
-                    ['title' => 'Maintenance Contract & Support', 'desc' => 'Ongoing scheduled maintenance, remote monitoring, and priority on-site support to protect your investment and keep systems running.'],
-                ],
-            ],
+            'app-development'     => 'software-web-app-development',
+            'seo'                 => 'software-web-app-development',
+            'ui-ux-design'        => 'software-web-app-development',
+            'ai-integration'      => 'data-analytics-ai',
+            'asset-management'    => 'business-systems-asset-management',
+            'tech-consulting'     => 'business-technology-consulting',
+            'business-consulting' => 'business-technology-consulting',
+            'hardware-consulting' => 'managed-it-support',
         ];
     }
 
@@ -253,28 +406,39 @@ class ServicesController extends Controller
      */
     public function index()
     {
-        return view('services');
+        return view('services', [
+            'areas'    => self::areas(),
+            'services' => self::allServices(),
+        ]);
     }
 
     /**
-     * Show an individual service detail page.
+     * Show an individual service page.
      */
     public function show(string $slug)
     {
-        $all     = self::allServices();
-        $service = $all[$slug] ?? null;
+        $all = self::allServices();
 
-        if (!$service) {
-            abort(404);
+        if (isset(self::retiredSlugs()[$slug])) {
+            return redirect()->route('services.show', self::retiredSlugs()[$slug], 301);
         }
 
-        // Pick up to 3 related services (all except the current one)
+        $service = $all[$slug] ?? null;
+
+        abort_if(!$service, 404);
+
+        // Up to three other services: the same area first, then the rest.
         $related = collect($all)
-            ->filter(fn($s) => $s['slug'] !== $slug)
+            ->reject(fn (array $s) => $s['slug'] === $slug)
+            ->sortBy(fn (array $s) => $s['area'] === $service['area'] ? 0 : 1)
             ->take(3)
             ->values()
-            ->toArray();
+            ->all();
 
-        return view('service-detail', compact('service', 'related'));
+        return view('service-detail', [
+            'service' => $service,
+            'area'    => self::areas()[$service['area']],
+            'related' => $related,
+        ]);
     }
 }

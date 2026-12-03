@@ -124,7 +124,7 @@ return [
 
     'from' => [
         'address' => env('MAIL_FROM_ADDRESS', 'info@rapsoltechconsulting.co.ke'),
-        'name' => env('MAIL_FROM_NAME', env('APP_NAME', 'Rapsoltech Intergrated Solutions')),
+        'name' => env('MAIL_FROM_NAME', env('APP_NAME', 'Rapsoltech Integrated Solutions')),
     ],
 
 ];

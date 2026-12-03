@@ -1,6 +1,6 @@
 @extends ('layouts.app')
-@section ('title', 'Careers | Rapsoltech Intergrated Solutions')
-@section ('description', 'Join Rapsoltech Intergrated Solutions. See open roles for engineers, consultants and analysts working on technology projects across East Africa.')
+@section ('title', 'Careers | Rapsoltech Integrated Solutions')
+@section ('description', 'Join Rapsoltech Integrated Solutions. See open roles for engineers, consultants and analysts working on technology projects across East Africa.')
 
 @section ('content')
     {{--HERO  --}}
@@ -15,7 +15,7 @@
 
         <div class="flex items-center gap-3 mb-6" data-animate>
             <span class="text-sm font-semibold uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-400">
-                Careers at Rapsoltech Intergrated Solutions
+                Careers at Rapsoltech Integrated Solutions
             </span>
         </div>
 
@@ -85,7 +85,7 @@
                 data-animate
                 data-delay="1"
             >
-                Life at Rapsoltech Intergrated Solutions
+                Life at Rapsoltech Integrated Solutions
             </h2>
 
             {{-- VALUES GRID --}}
@@ -177,7 +177,7 @@
                 ></div>
 
                 @foreach ([
-                ['Application', 'Submit your CV and a cover letter  about why you want to join Rapsoltech Intergrated Solutions. We read every application  no automated filtering.'],
+                ['Application', 'Submit your CV and a cover letter  about why you want to join Rapsoltech Integrated Solutions. We read every application  no automated filtering.'],
                 ['Initial call', '30-minute conversation with our hiring team to learn about you, share what we\'re working on, and answer your questions honestly.'],
                 ['Skills assessment', 'A short, practical task relevant to the role. Designed to take 2 to 3 hours, not days. We respect your time.'],
                 ['Principal interview', 'A conversation with the team lead and a senior principal. We discuss your work, your thinking, and what you want from your career.'],
@@ -374,7 +374,7 @@
         <div class="relative px-7 py-16 text-center" data-animate>
             <div class="flex items-center justify-center gap-3 mb-6">
                 <div class="w-8 h-px bg-gold-400"></div>
-                <span class="text-sm font-semibold uppercase tracking-[0.2em] text-zinc-500">
+                <span class="text-sm font-semibold uppercase tracking-[0.2em] text-zinc-300">
                     Don't see your role?
                 </span>
                 <div class="w-8 h-px bg-gold-400"></div>
@@ -384,7 +384,7 @@
             >
                 Send an open application.
             </h2>
-            <p class="text-base text-zinc-500 dark:text-zinc-400 leading-relaxed mb-8 max-w-md mx-auto">We hire talent first, roles second. If you're exceptional at what you do and believe in what we're building, tell us about yourself.</p>
+            <p class="text-base text-zinc-300 leading-relaxed mb-8 max-w-md mx-auto">We hire talent first, roles second. If you're exceptional at what you do and believe in what we're building, tell us about yourself.</p>
             <a
                 href="/contact?type=career"
                 class="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl font-display font-semibold text-sm bg-black-pearl-300 hover:bg-black-pearl-400 text-shark-900 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-black/30"

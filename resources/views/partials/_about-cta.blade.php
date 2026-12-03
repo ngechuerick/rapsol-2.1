@@ -8,7 +8,7 @@
 
     <div class="relative px-7 py-20 text-center" data-animate>
         <div class="flex items-center justify-center gap-3 mb-7">
-            <span class="text-sm font-semibold uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-400">Careers at Rapsoltech</span>
+            <span class="text-sm font-semibold uppercase tracking-[0.2em] text-zinc-300">Careers at Rapsoltech</span>
         </div>
 
         <h2
@@ -17,7 +17,7 @@
             Want to <span class="text-gold-400">join us</span>?
         </h2>
 
-        <p class="text-base text-zinc-500 dark:text-zinc-400 leading-relaxed mb-10 max-w-lg mx-auto">We are always glad to hear from engineers, designers and consultants who care about doing careful work for real clients.</p>
+        <p class="text-base text-zinc-300 leading-relaxed mb-10 max-w-lg mx-auto">We are always glad to hear from engineers, designers and consultants who care about doing careful work for real clients.</p>
 
         <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
             <a

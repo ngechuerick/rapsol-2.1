@@ -6,7 +6,7 @@
         <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-10" data-animate>
             <div>
                 <div class="flex items-center gap-3 mb-4">
-                    <span class="text-sm font-semibold uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-400"
+                    <span class="text-sm font-semibold uppercase tracking-[0.2em] text-gold-800 dark:text-gold-400"
                         >Leadership</span
                     >
                 </div>

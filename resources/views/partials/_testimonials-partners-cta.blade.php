@@ -15,7 +15,7 @@
 
     <div class="px-7 md:px-12 lg:px-16 py-16 md:py-20">
         <div class="text-center mb-12 md:mb-14" data-animate>
-            <p class="font-mono text-xs font-semibold uppercase tracking-[0.15em] text-shark-600 dark:text-shark-400">Trusted by Our Partners</p>
+            <p class="font-mono text-xs font-semibold uppercase tracking-[0.15em] text-gold-800 dark:text-gold-400">Trusted by Our Partners</p>
         </div>
 
         {{-- Bare logo strip. Height-constrained with w-auto so each mark keeps
@@ -121,7 +121,7 @@
 
         {{-- Trust signals --}}
         <div class="mt-12 flex flex-wrap items-center justify-center gap-6 pt-8 border-t border-shark-800">
-            @foreach (['One accountable partner', 'Agreed response times', 'Data Protection Act, 2019', 'Statutory documents on request'] as $trust)
+            @foreach (['One accountable partner', 'Agreed response times', 'Data Protection Act, 2019'] as $trust)
                 <div class="flex items-center gap-2 text-sm text-shark-300">
                     <svg class="w-3.5 h-3.5 text-gold-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path d="M4.5 12.75l6 6 9-13.5" />

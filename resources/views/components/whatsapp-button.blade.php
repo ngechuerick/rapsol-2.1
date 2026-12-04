@@ -11,7 +11,7 @@
 --}}
 
 @php
-    $waNumber = preg_replace('/\D/', '', config('site.whatsapp.number'));
+    $waNumber = \App\Support\Site::whatsappNumber();
     $waMessage = config('site.whatsapp.message');
     $waHref = 'https://wa.me/' . $waNumber . '?text=' . rawurlencode($waMessage);
 @endphp

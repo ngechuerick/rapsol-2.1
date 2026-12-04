@@ -16,6 +16,11 @@ class ProfileTest extends TestCase
     {
         $pages = ['/', '/about', '/services', '/careers', '/contact', '/privacy', '/terms', '/cookie-policy', '/no-such-page'];
 
+        // The gallery is checked whenever its route is switched on.
+        if (\Illuminate\Support\Facades\Route::has('gallery')) {
+            $pages[] = '/gallery';
+        }
+
         foreach (ServicesController::allServices() as $service) {
             $pages[] = '/services/' . $service['slug'];
         }
@@ -87,8 +92,9 @@ class ProfileTest extends TestCase
         $this->withoutVite()->get('/contact')
             ->assertOk()
             ->assertSee('+254 103 184 092')
-            ->assertSee('+254 111 913 060')
-            ->assertSee('https://wa.me/254111913060', false)
+            // The WhatsApp button turns the locally written number in
+            // config/site.php into the international form wa.me needs.
+            ->assertSee('https://wa.me/254717733360', false)
             ->assertSee('Ruiru, Kiambu County, Kenya')
             ->assertDontSee('Lelani')
             ->assertSee('Monday to Friday, 8.00 am to 5.00 pm')

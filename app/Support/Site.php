@@ -28,6 +28,22 @@ class Site
     }
 
     /**
+     * The WhatsApp number in the form wa.me links need: digits only, with
+     * the country code. A Kenyan number typed the local way (0717 733 360)
+     * becomes 254717733360, so either style works in config/site.php.
+     */
+    public static function whatsappNumber(): string
+    {
+        $digits = preg_replace('/\D/', '', (string) config('site.whatsapp.number'));
+
+        if (strlen($digits) === 10 && $digits[0] === '0') {
+            $digits = '254' . substr($digits, 1);
+        }
+
+        return $digits;
+    }
+
+    /**
      * Social profiles that are real, for structured data. The placeholder
      * addresses in config/site.php point at each network's own home page;
      * those are left out, since telling Google that facebook.com is "us"

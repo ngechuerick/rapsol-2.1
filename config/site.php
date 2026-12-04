@@ -29,7 +29,7 @@ return [
     |
     */
 
-    'google_analytics_id' => env('GOOGLE_ANALYTICS_ID', ''),
+    'google_analytics_id' => env('GOOGLE_ANALYTICS_ID', 'G-7XDFWVLB1T'),
 
     /*
     |--------------------------------------------------------------------------
@@ -43,14 +43,14 @@ return [
     */
 
     'whatsapp' => [
-        'number'  => env('WHATSAPP_NUMBER', '254111913060'),
+        'number'  => env('WHATSAPP_NUMBER', '0717733360'),                                                                                                                                        
         'message' => env('WHATSAPP_MESSAGE', 'Hello Rapsoltech, I would like to make an enquiry.'),
     ],
 
     'socials' => [
         'twitter'  => 'https://x.com/rapsoltechcons',
         'facebook' => 'https://www.facebook.com/',
-        'linkedin' => 'https://www.linkedin.com/',
+        'linkedin' => 'https://www.linkedin.com/company/rapsoltech-consulting',
     ],
 
 ];

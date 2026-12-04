@@ -13,6 +13,11 @@ class SeoTest extends TestCase
     {
         $pages = ['/', '/about', '/services', '/careers', '/contact', '/privacy', '/terms', '/cookie-policy'];
 
+        // The gallery is checked whenever its route is switched on.
+        if (\Illuminate\Support\Facades\Route::has('gallery')) {
+            $pages[] = '/gallery';
+        }
+
         foreach (ServicesController::allServices() as $service) {
             $pages[] = '/services/' . $service['slug'];
         }

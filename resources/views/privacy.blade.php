@@ -17,7 +17,7 @@
 
         <div class="flex items-center gap-3 mb-7" data-animate>
             {{-- <div class="w-8 h-px bg-gold-400"></div> --}}
-            <span class="text-sm font-semibold uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-400">
+            <span class="text-sm font-semibold uppercase tracking-[0.2em] text-gold-800 dark:text-gold-400">
                 Legal
             </span>
         </div>

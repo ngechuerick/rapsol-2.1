@@ -6,7 +6,7 @@
     <div class="px-7 py-16">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 mb-10" data-animate>
             <div class="lg:col-span-6">
-                <p class="font-mono text-xs font-semibold uppercase tracking-[0.15em] text-black-pearl-800 mb-4">Standards, ethics and data protection</p>
+                <p class="font-mono text-xs font-semibold uppercase tracking-[0.15em] text-gold-800 dark:text-gold-400 mb-4">Standards, ethics and data protection</p>
                 <h2 class="font-display text-3xl md:text-4xl font-bold tracking-tight text-shark-900 leading-tight">Quality and compliance</h2>
             </div>
             <p class="lg:col-span-6 lg:pt-8 text-base text-shark-600 leading-relaxed">We run our business in line with Kenyan law, our clients' requirements and good industry practice.</p>
@@ -27,7 +27,5 @@
                 </div>
             @endforeach
         </div>
-
-        <p class="mt-8 text-sm text-shark-700 leading-relaxed max-w-3xl" data-animate><strong class="font-semibold text-shark-900">Statutory documents.</strong> Our certificate of incorporation, CR12, KRA PIN certificate, tax compliance certificate and other statutory documents are available on request.</p>
     </div>
 </section>

@@ -5,7 +5,7 @@
 
     {{-- Purpose --}}
     <div class="px-7 pt-16 pb-10" data-animate>
-        <p class="font-mono text-xs font-semibold uppercase tracking-[0.15em] text-black-pearl-800 mb-4">What drives us</p>
+        <p class="font-mono text-xs font-semibold uppercase tracking-[0.15em] text-gold-800 dark:text-gold-400 mb-4">What drives us</p>
         <p class="font-display text-2xl md:text-3xl font-semibold text-shark-900 leading-snug max-w-4xl">Our purpose is simple: to keep the systems and services behind an organisation working, so its people can get on with serving customers, members, patients, students and communities.</p>
     </div>
 
@@ -38,7 +38,7 @@
                 ['Accountability', 'We own our work. If something we delivered fails, we fix it first, then explain what happened and how we will prevent it.'],
             ] as $i => [$title, $desc])
                 <div class="bg-white p-6" data-animate data-delay="{{ ($i % 3) + 1 }}">
-                    <p class="font-mono text-xs font-bold text-black-pearl-800 mb-3">0{{ $i + 1 }}</p>
+                    <p class="font-mono text-xs font-bold text-gold-800 mb-3">0{{ $i + 1 }}</p>
                     <h3 class="font-display font-bold text-lg text-shark-900 mb-2">{{ $title }}</h3>
                     <p class="text-sm text-shark-600 leading-relaxed">{{ $desc }}</p>
                 </div>

@@ -31,15 +31,17 @@
 @endphp
 
 @push ('schema')
-    <script type="application/ld+json">{!! json_encode([
-        '@context'   => 'https://schema.org',
-        '@type'      => 'FAQPage',
-        'mainEntity' => array_map(fn (array $faq) => [
-            '@type'          => 'Question',
-            'name'           => $faq[0],
-            'acceptedAnswer' => ['@type' => 'Answer', 'text' => $faq[1]],
-        ], $faqs),
-    ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
+    <script type="application/ld+json">
+        {!! json_encode([
+                '@context'   => 'https://schema.org',
+                '@type'      => 'FAQPage',
+                'mainEntity' => array_map(fn (array $faq) => [
+                    '@type'          => 'Question',
+                    'name'           => $faq[0],
+                    'acceptedAnswer' => ['@type' => 'Answer', 'text' => $faq[1]],
+                ], $faqs),
+            ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}
+    </script>
 @endpush
 
 @section ('content')
@@ -56,7 +58,7 @@
 
         <div class="flex items-center gap-3 mb-7" data-animate>
             {{-- <div class="w-8 h-px bg-gold-400"></div> --}}
-            <span class="text-sm font-semibold uppercase tracking-[0.2em] text-shark-500 dark:text-shark-400">
+            <span class="text-sm font-semibold uppercase tracking-[0.2em] text-gold-800 dark:text-gold-400">
                 Get In Touch
             </span>
         </div>
@@ -99,10 +101,10 @@
                     ] as [$num, $title, $desc])
                             <div class="flex gap-4">
                                 <div
-                                    class="w-7 h-7 rounded-full border border-black-pearl-800 dark:border-gold-400 bg-black-pearl-200 dark:bg-gold-950/30 flex items-center justify-center shrink-0 mt-0.5"
+                                    class="w-7 h-7 rounded-full border border-gold-300 dark:border-gold-400 bg-gold-100 dark:bg-gold-950/30 flex items-center justify-center shrink-0 mt-0.5"
                                 >
                                     <span
-                                        class="text-sm font-bold text-black-pearl-950 dark:text-gold-400"
+                                        class="text-sm font-bold text-gold-900 dark:text-gold-400"
                                         >{{ $num }}</span
                                     >
                                 </div>
@@ -135,19 +137,19 @@
                         ['Phone', '+254 103 184 092',
                          '<path d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 6.75Z"/>',
                          'tel:+254103184092'],
-                        ['WhatsApp', '+254 111 913 060',
-                         '<path d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 0 1-2.555-.337A5.972 5.972 0 0 1 5.41 20.97a5.969 5.969 0 0 1-.474-.065 4.48 4.48 0 0 0 .978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25Z"/>',
-                         'https://wa.me/' . preg_replace('/\D/', '', config('site.whatsapp.number'))],
+                        // ['WhatsApp', '+254 111 913 060',
+                        //  '<path d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 0 1-2.555-.337A5.972 5.972 0 0 1 5.41 20.97a5.969 5.969 0 0 1-.474-.065 4.48 4.48 0 0 0 .978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25Z"/>',
+                        //  'https://wa.me/' . \App\Support\Site::whatsappNumber()],
                         ['Office', 'Ruiru, Kiambu County, Kenya',
                          '<path d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/><path d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"/>',
                          'https://www.google.com/maps/search/?api=1&query=Ruiru%2C+Kiambu+County%2C+Kenya'],
                     ] as [$label, $value, $icon, $href])
                             <a href="{{ $href }}" class="flex items-start gap-3 group">
                                 <div
-                                    class="w-9 h-9 rounded-lg bg-shark-100 dark:bg-shark-800 flex items-center justify-center shrink-0 group-hover:bg-gold-50 dark:group-hover:bg-gold-950/30 transition-colors duration-200"
+                                    class="w-9 h-9 rounded-lg bg-gold-100 dark:bg-shark-800 flex items-center justify-center shrink-0 group-hover:bg-gold-200 dark:group-hover:bg-gold-950/30 transition-colors duration-200"
                                 >
                                     <svg
-                                        class="w-4 h-4 text-shark-500 dark:text-shark-400 group-hover:text-gold-800 dark:group-hover:text-gold-400 dark:group-hover:text-gold-400 transition-colors duration-200"
+                                        class="w-4 h-4 text-gold-800 dark:text-gold-400 group-hover:text-gold-800 dark:group-hover:text-gold-400 dark:group-hover:text-gold-400 transition-colors duration-200"
                                         fill="none"
                                         stroke="currentColor"
                                         stroke-width="1.5"
@@ -184,9 +186,7 @@
                     class="flex items-center gap-3 p-4 rounded-xl border border-shark-200 dark:border-shark-800 bg-shark-50 dark:bg-shark-900/40"
                 >
                     <p class="text-sm text-shark-500 dark:text-shark-400">
-                        <span class="font-semibold text-shark-700 dark:text-shark-300"
-                            >Office hours</span
-                        >
+                        <span class="font-semibold text-shark-700 dark:text-shark-300">Office hours</span>
                         &nbsp;&nbsp;Monday to Friday, 8.00 am to 5.00 pm
                     </p>
                 </div>
@@ -230,7 +230,14 @@
                     </div>
                 @endif
 
-                <form action="{{ route('contact.send') }}" method="POST" class="space-y-5" x-data="{ sending: false }" @submit="sending = true" @pageshow.window="sending = false">
+                <form
+                    action="{{ route('contact.send') }}"
+                    method="POST"
+                    class="space-y-5"
+                    x-data="{ sending: false }"
+                    @submit="sending = true"
+                    @pageshow.window="sending = false"
+                >
                     @csrf
 
                     {{-- Honeypot. Hidden from people and screen readers, so
@@ -448,16 +455,27 @@
                     <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pt-1">
                         <p class="text-sm text-shark-500 dark:text-shark-400 leading-relaxed max-w-xs">By submitting this form you agree to our <a href="/privacy" class="underline underline-offset-2 hover:text-shark-700 dark:hover:text-shark-300 transition-colors">privacy policy</a>. We never share your data.</p>
                         <button
-                            type="submit" :disabled="sending" :class="sending ? 'opacity-70 cursor-wait' : ''"
+                            type="submit"
+                            :disabled="sending"
+                            :class="sending ? 'opacity-70 cursor-wait' : ''"
                             class="inline-flex items-center gap-2 px-7 py-3.5 rounded-lg font-display font-semibold text-sm shrink-0 bg-shark-900 dark:bg-white text-white dark:text-shark-900 hover:opacity-85 hover:-translate-y-0.5 transition-all duration-200"
                         >
-                            <span x-show="!sending" class="inline-flex items-center gap-2">Send Message
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path d="M6 12 3.269 3.125A59.769 59.769 0 0 1 21.485 12 59.768 59.768 0 0 1 3.27 20.875L5.999 12Zm0 0h7.5" />
-                            </svg>
+                            <span x-show="!sending" class="inline-flex items-center gap-2"
+                                >Send Message
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path d="M6 12 3.269 3.125A59.769 59.769 0 0 1 21.485 12 59.768 59.768 0 0 1 3.27 20.875L5.999 12Zm0 0h7.5" />
+                                </svg>
                             </span>
-                            <span x-show="sending" style="display: none" class="inline-flex items-center gap-2" role="status">
-                                <svg class="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24" aria-hidden="true"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-90" fill="currentColor" d="M4 12a8 8 0 0 1 8-8V0C5.373 0 0 5.373 0 12h4Z"></path></svg>
+                            <span
+                                x-show="sending"
+                                style="display: none"
+                                class="inline-flex items-center gap-2"
+                                role="status"
+                            >
+                                <svg class="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24" aria-hidden="true">
+                                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                    <path class="opacity-90" fill="currentColor" d="M4 12a8 8 0 0 1 8-8V0C5.373 0 0 5.373 0 12h4Z"></path>
+                                </svg>
                                 Sending...
                             </span>
                         </button>

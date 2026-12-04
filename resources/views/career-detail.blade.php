@@ -132,12 +132,10 @@
                     </h4>
                     <ul class="space-y-2">
                         @foreach ([
-                        'Competitive salary',
-                        'Medical insurance',
-                        'KES 50K learning budget',
-                        'Flexible hours',
-                        'Annual team retreat',
+                        'Fair pay for the role',
                         '21 days annual leave',
+                        'Training and certification support',
+                        'Work on live client projects',
                     ] as $benefit)
                             <li class="flex items-center gap-2 text-sm text-zinc-500 dark:text-zinc-400">
                                 <svg class="w-4 h-4 text-gold-600 dark:text-gold-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
@@ -182,7 +180,7 @@
         <div class="px-7 py-14">
             <div class="flex items-center gap-3 mb-3" data-animate>
                 <div class="w-8 h-px bg-gold-400"></div>
-                <span class="text-sm font-semibold uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-400">
+                <span class="text-sm font-semibold uppercase tracking-[0.2em] text-gold-800 dark:text-gold-400">
                     Apply
                 </span>
             </div>

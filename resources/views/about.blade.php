@@ -10,7 +10,7 @@
             class="absolute inset-0 -z-10 bg-[linear-gradient(rgba(161,161,170,0.14)_1px,transparent_1px),linear-gradient(90deg,rgba(161,161,170,0.14)_1px,transparent_1px)] bg-size-[40px_40px]"
         ></div>
 
-        <p class="text-sm font-semibold uppercase tracking-[0.2em] text-shark-600 mb-7" data-animate>About us</p>
+        <p class="text-sm font-semibold uppercase tracking-[0.2em] text-gold-800 dark:text-gold-400 mb-7" data-animate>About us</p>
 
         <h1
             class="font-display text-5xl md:text-6xl xl:text-7xl font-black leading-[1.05] tracking-tight text-shark-900 mb-7 max-w-4xl"

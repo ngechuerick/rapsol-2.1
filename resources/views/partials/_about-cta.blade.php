@@ -8,7 +8,7 @@
 
     <div class="relative px-7 py-20 text-center" data-animate>
         <div class="flex items-center justify-center gap-3 mb-7">
-            <span class="text-sm font-semibold uppercase tracking-[0.2em] text-zinc-300">Careers at Rapsoltech</span>
+            <span class="text-sm font-semibold uppercase tracking-[0.2em] text-gold-300">Careers at Rapsoltech</span>
         </div>
 
         <h2

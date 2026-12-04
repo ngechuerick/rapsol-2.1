@@ -31,6 +31,14 @@
                             +254 103 184 092
                         </a>
                     </li>
+                    <li>
+                        <a
+                            href="mailto:info@rapsoltechconsulting.co.ke"
+                            class="text-zinc-400 hover:text-white transition-colors duration-200"
+                        >
+                            info@rapsoltechconsulting.co.ke
+                        </a>
+                    </li>
                 </ul>
 
                 {{-- Social icons: addresses are set in config/site.php --}}
@@ -39,19 +47,19 @@
 
             {{-- Navigation --}}
             <div>
-                <h4
-                    class="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-zinc-300 mb-5"
-                >
+                <h4 class="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-zinc-300 mb-5">
                     Navigation
                 </h4>
                 <ul class="space-y-2">
-                    @foreach ([
+                    {{-- Gallery appears only while its route in routes/web.php is switched on --}}
+                    @foreach (array_filter([
                         'Home'     => '/',
                         'About'    => '/about',
                         'Services' => '/services',
+                        'Gallery'  => Route::has('gallery') ? '/gallery' : null,
                         'Careers'  => '/careers',
                         'Contact'  => '/contact',
-                    ] as $label => $href)
+                    ]) as $label => $href)
                         <li>
                             <a
                                 href="{{ $href }}"
@@ -66,11 +74,7 @@
 
             {{-- Legal --}}
             <div>
-                <h4
-                    class="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-zinc-300 mb-5"
-                >
-                    Legal
-                </h4>
+                <h4 class="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-zinc-300 mb-5">Legal</h4>
                 <ul class="space-y-3">
                     @foreach ([
                         'Privacy Policy'   => '/privacy',
@@ -94,9 +98,7 @@
                  with the outcome. Errors use their own "newsletter" bag so
                  they never appear in the contact form's error list. --}}
             <div id="newsletter" class="scroll-mt-20">
-                <h4
-                    class="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-zinc-300 mb-5"
-                >
+                <h4 class="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-zinc-300 mb-5">
                     Stay Updated
                 </h4>
 
@@ -118,7 +120,14 @@
                     </div>
                 @else
                     <p class="text-sm text-zinc-400 leading-relaxed mb-5">Get updates on new projects and articles delivered to your inbox. No spam.</p>
-                    <form action="{{ route('newsletter.subscribe') }}" method="POST" class="space-y-2" x-data="{ sending: false }" @submit="sending = true" @pageshow.window="sending = false">
+                    <form
+                        action="{{ route('newsletter.subscribe') }}"
+                        method="POST"
+                        class="space-y-2"
+                        x-data="{ sending: false }"
+                        @submit="sending = true"
+                        @pageshow.window="sending = false"
+                    >
                         @csrf
 
                         {{-- Honeypot: hidden from people, filled in by bots --}}
@@ -149,13 +158,22 @@
                             <p class="text-sm text-red-400" role="alert">{{ $newsletterErrors->first() }}</p>
                         @endif
                         <button
-                            type="submit" :disabled="sending" :class="sending ? 'opacity-70 cursor-wait' : ''"
+                            type="submit"
+                            :disabled="sending"
+                            :class="sending ? 'opacity-70 cursor-wait' : ''"
                             class="w-full cursor-pointer py-2.5 rounded-lg text-sm font-medium bg-white text-zinc-900 hover:bg-zinc-100 transition-colors duration-200"
                         >
-                            <span x-show="!sending" class="inline-flex items-center gap-2">Subscribe →
-                            </span>
-                            <span x-show="sending" style="display: none" class="inline-flex items-center gap-2" role="status">
-                                <svg class="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24" aria-hidden="true"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-90" fill="currentColor" d="M4 12a8 8 0 0 1 8-8V0C5.373 0 0 5.373 0 12h4Z"></path></svg>
+                            <span x-show="!sending" class="inline-flex items-center gap-2">Subscribe → </span>
+                            <span
+                                x-show="sending"
+                                style="display: none"
+                                class="inline-flex items-center gap-2"
+                                role="status"
+                            >
+                                <svg class="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24" aria-hidden="true">
+                                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                    <path class="opacity-90" fill="currentColor" d="M4 12a8 8 0 0 1 8-8V0C5.373 0 0 5.373 0 12h4Z"></path>
+                                </svg>
                                 Subscribing...
                             </span>
                         </button>

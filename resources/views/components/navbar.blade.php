@@ -159,9 +159,27 @@
                 @endforeach
             </nav>
 
-            {{-- Desktop: an empty box the same width as the logo, so the links
-                 stay centred in the bar now that nothing sits on the right. --}}
-            <div class="hidden md:block w-12 shrink-0" aria-hidden="true"></div>
+            {{-- Desktop: the phone number (from large screens up) and the
+                 quote button. --}}
+            <div class="hidden md:flex items-center gap-4 shrink-0">
+                <a
+                    href="tel:+254103184092"
+                    class="hidden lg:inline-flex items-center gap-2 text-sm font-semibold text-zinc-700 hover:text-black-pearl-950 transition-colors duration-200"
+                >
+                    <span class="w-8 h-8 rounded-lg bg-gold-100 flex items-center justify-center shrink-0">
+                        <svg class="w-4 h-4 text-gold-800" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z" />
+                        </svg>
+                    </span>
+                    +254 103 184 092
+                </a>
+                <a
+                    href="{{ route('contact') }}#contact-form"
+                    class="inline-flex items-center px-4 py-2 rounded-lg text-sm font-semibold bg-gold-400 hover:bg-gold-300 text-black-pearl-950 transition-colors duration-200"
+                >
+                    Get a quote
+                </a>
+            </div>
 
             {{-- Mobile menu button. 40px square so it is easy to hit with a thumb. --}}
             <button
@@ -330,11 +348,20 @@
     >
         {{-- CTA --}}
         <a
-            href="/contact"
+            href="{{ route('contact') }}#contact-form"
             @click="navOpen = false"
-            class="flex items-center justify-center w-full py-2.5 rounded-lg text-sm font-medium transition-opacity hover:opacity-85 bg-zinc-900 dark:bg-white text-white dark:text-zinc-900"
+            class="flex items-center justify-center w-full py-3 rounded-lg text-sm font-semibold bg-gold-400 hover:bg-gold-300 text-black-pearl-950 transition-colors duration-200"
         >
-            Get started →
+            Get a quote
+        </a>
+        <a
+            href="tel:+254103184092"
+            class="flex items-center justify-center gap-2 w-full py-3 rounded-lg text-sm font-semibold border border-zinc-200 text-zinc-800 hover:bg-zinc-50 transition-colors duration-200"
+        >
+            <svg class="w-4 h-4 text-gold-800" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z" />
+            </svg>
+            Call +254 103 184 092
         </a>
     </div>
 </div>

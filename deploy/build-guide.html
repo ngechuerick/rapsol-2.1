@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Rapsoltech Website Build Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+    @page { size: A4; margin: 18mm 17mm 18mm 17mm; }
+    * { box-sizing: border-box; }
+    html { font-family: "Lexend", sans-serif; font-size: 10pt; color: #1f2937; line-height: 1.55; font-weight: 300; }
+    body { margin: 0; }
+    h1 { font-size: 26pt; font-weight: 700; color: #0a1628; line-height: 1.1; margin: 0 0 6pt; letter-spacing: -0.01em; }
+    h2 { font-size: 14pt; font-weight: 600; color: #0a1628; margin: 22pt 0 8pt; padding-bottom: 5pt; border-bottom: 1.5pt solid #fec00f; break-after: avoid; }
+    h3 { font-size: 10.5pt; font-weight: 600; color: #0a1628; margin: 12pt 0 4pt; break-after: avoid; }
+    p { margin: 0 0 7pt; }
+    strong { font-weight: 600; color: #0a1628; }
+    code { font-family: "Lexend", sans-serif; font-weight: 500; font-size: 9pt; background: #f1f5f9; padding: 1pt 3.5pt; border-radius: 3pt; color: #0a1628; word-break: break-word; }
+    .cover { border-left: 5pt solid #fec00f; padding: 4pt 0 4pt 14pt; margin-bottom: 14pt; }
+    .kicker { font-size: 8.5pt; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #174c8d; margin-bottom: 6pt; }
+    .sub { font-size: 11pt; color: #475569; margin: 0; }
+    .meta { font-size: 8.5pt; color: #64748b; margin-top: 8pt; }
+    .box { border: 1pt solid #e2e8f0; border-radius: 6pt; padding: 9pt 11pt; margin: 8pt 0; background: #f8fafc; break-inside: avoid; }
+    .box.warn { border-color: #fec00f; background: #fff8e6; }
+    .box.stop { border-color: #dc2626; background: #fef2f2; }
+    .box p:last-child, .box ul:last-child { margin-bottom: 0; }
+    .label { font-size: 8pt; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #174c8d; margin-bottom: 3pt; }
+    .box.warn .label { color: #7a5700; }
+    .box.stop .label { color: #b91c1c; }
+    ul, ol { margin: 0 0 7pt; padding-left: 15pt; }
+    li { margin-bottom: 3pt; }
+    ol.steps { list-style: none; padding: 0; counter-reset: step; }
+    ol.steps > li { counter-increment: step; position: relative; padding: 0 0 2pt 30pt; margin-bottom: 10pt; break-inside: avoid; }
+    ol.steps > li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 20pt; height: 20pt; border-radius: 50%; background: #0a1628; color: #fff; font-weight: 600; font-size: 9.5pt; text-align: center; line-height: 20pt; }
+    ol.steps > li > .t { font-weight: 600; color: #0a1628; font-size: 10.5pt; display: block; margin-bottom: 2pt; }
+    table { width: 100%; border-collapse: collapse; margin: 6pt 0 9pt; font-size: 9.2pt; }
+    th { text-align: left; font-weight: 600; color: #0a1628; background: #e4edfa; padding: 5pt 7pt; border: 0.75pt solid #c2d9f5; }
+    td { padding: 5pt 7pt; border: 0.75pt solid #e2e8f0; vertical-align: top; }
+    tr { break-inside: avoid; }
+    .check { list-style: none; padding-left: 0; }
+    .check li { position: relative; padding-left: 17pt; margin-bottom: 5pt; break-inside: avoid; }
+    .check li::before { content: ""; position: absolute; left: 0; top: 2.5pt; width: 9pt; height: 9pt; border: 1pt solid #0a1628; border-radius: 2pt; }
+    .tag { display: inline-block; font-size: 7.5pt; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 1pt 5pt; border-radius: 3pt; white-space: nowrap; }
+    .must { background: #fee2e2; color: #b91c1c; }
+    .soon { background: #ffefc2; color: #7a5700; }
+    .opt  { background: #e4edfa; color: #174c8d; }
+    .pb { break-before: page; }
+    .foot { margin-top: 18pt; padding-top: 7pt; border-top: 0.75pt solid #e2e8f0; font-size: 8pt; color: #64748b; }
+    pre.cmd { font-family: Consolas, "Courier New", monospace; font-size: 9.5pt; background: #0a1628; color: #fff; padding: 6pt 9pt; border-radius: 4pt; margin: 3pt 0 5pt; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+    <div class="kicker">Rapsoltech Integrated Solutions</div>
+    <h1>Website Build Guide</h1>
+    <p class="sub">How to test, build and upload the website yourself after you change it.</p>
+    <p class="meta">Updated 3 December 2026 &nbsp;·&nbsp; Domain: rapsoltechconsulting.co.ke &nbsp;·&nbsp; Hosting: cPanel, PHP 8.1</p>
+</div>
+
+<div class="box">
+    <div class="label">Before you start</div>
+    <ul>
+        <li>Open PowerShell in the project folder: <code>C:\Users\willow\Desktop\office\PROGRAMMING\RTC</code></li>
+        <li>Finish and save all your edits first.</li>
+        <li>Run the six steps below in order, every time you want to update the live site.</li>
+    </ul>
+</div>
+
+<div class="box warn">
+    <div class="label">Why there are two editions</div>
+    <p>Your host is locked to PHP 8.1, so the live site runs a separate Laravel 10 copy of the website kept in
+    <code>deploy/php81/site</code>. You always edit the main project; step 3 copies your changes into that copy.</p>
+    <p><strong>Never edit files inside <code>deploy/php81/site</code> directly.</strong> The next sync overwrites them.</p>
+</div>
+
+<h2>The six steps</h2>
+
+<ol class="steps">
+    <li><span class="t">Test the site</span>
+        <pre class="cmd">php artisan test</pre>
+        It should end with <strong>82 passed</strong> (the number grows if tests are added). If anything fails, fix that before going on.
+    </li>
+    <li><span class="t">Build the CSS and JavaScript</span>
+        <pre class="cmd">npm run build</pre>
+        Needed whenever you changed styling, classes or scripts. It is safe to run every time.
+    </li>
+    <li><span class="t">Copy your changes into the PHP 8.1 edition</span>
+        <pre class="cmd">php deploy/php81/sync.php</pre>
+        It ends with a line like "PHP 8.1 edition updated: 96 files copied".
+    </li>
+    <li><span class="t">Check nothing needs a newer PHP</span>
+        <pre class="cmd">php deploy/php81/check-php81.php</pre>
+        It should say <strong>No syntax or functions newer than PHP 8.1 found.</strong>
+    </li>
+    <li><span class="t">Build the upload package</span>
+        <pre class="cmd">php deploy/php81/build-package.php</pre>
+        This takes several minutes. While it runs, the big zip has a temporary name ending in random letters.
+        It is finished when the command returns and the file is called plain <code>1-rapsoltech-app.zip</code>.
+    </li>
+    <li><span class="t">Upload the files from <code>deploy/out-php81</code></span>
+        <table>
+            <tr><th style="width:34%">File</th><th>What to do with it in cPanel File Manager</th></tr>
+            <tr><td><code>1-rapsoltech-app.zip</code></td><td>Upload and extract into <code>rapsoltech</code>, the folder beside <code>public_html</code>.</td></tr>
+            <tr><td><code>2-public_html.zip</code></td><td>Upload and extract into <code>public_html</code>.</td></tr>
+            <tr><td><code>3-database.sql</code></td><td>Only needed once, to create the tables in phpMyAdmin. Skip it on later uploads.</td></tr>
+        </table>
+    </li>
+</ol>
+
+<div class="box stop">
+    <div class="label">The one rule that keeps the site secure</div>
+    <p>The <code>rapsoltech</code> folder must sit <strong>beside</strong> <code>public_html</code>, never inside it.
+    Inside it, the site breaks and private files such as <code>.env</code> become reachable from the internet.</p>
+</div>
+
+<h2>Things to know</h2>
+
+<table>
+    <tr><th style="width:28%">Topic</th><th>What to remember</th></tr>
+    <tr><td><strong>Mail settings</strong></td><td>The build copies them from your local <code>.env</code> into the package, so keep that file correct before you build.</td></tr>
+    <tr><td><strong>Database settings on the server</strong></td><td>These live in the server's own <code>.env</code> inside <code>rapsoltech</code>. Check them after the first upload, and again if an upload replaces that file.</td></tr>
+    <tr><td><strong>The <code>deploy/out</code> folder</strong></td><td>This is the Laravel 12 edition, built with <code>php deploy/build-package.php</code>. You only need it if Safaricom moves the domain to PHP 8.2 or newer.</td></tr>
+    <tr><td><strong>Working on the site</strong></td><td>Use <code>php artisan serve</code> and <code>npm run dev</code> together while editing. Stop <code>npm run dev</code> before you build.</td></tr>
+</table>
+
+<h3>Updating one page without a full build</h3>
+<p>For a text change to a single page you can skip the full package:</p>
+<ol>
+    <li>Run steps 1, 3 and 4 above.</li>
+    <li>Upload the changed file from <code>deploy/php81/site</code> into the matching folder under <code>rapsoltech</code> on the server.</li>
+    <li>Delete the files inside <code>rapsoltech/storage/framework/views</code> so the page refreshes.</li>
+</ol>
+<p>If you changed styling or classes, do the full six steps instead.</p>
+
+<h3>Switching the Gallery page on or off</h3>
+<p>The Gallery is controlled by two lines. Remove the <code>//</code> at the start of each to switch it on; put it back to switch it off.</p>
+<ul>
+    <li><code>routes/web.php</code>, line 12: the page itself.</li>
+    <li><code>resources/views/components/navbar.blade.php</code>, line 15: the link in the top menu.</li>
+</ul>
+<p>The footer link, the "page not found" link and the sitemap follow the first line automatically.</p>
+
+<h3>If something goes wrong</h3>
+<table>
+    <tr><th style="width:38%">What you see</th><th>What to do</th></tr>
+    <tr><td>A test fails in step 1</td><td>Read the name of the failing test; it describes the rule that was broken. Fix the page and run the tests again.</td></tr>
+    <tr><td>Step 4 reports a problem</td><td>The file it names uses something PHP 8.1 does not have. Change that code in the main project, then repeat from step 3.</td></tr>
+    <tr><td>The live site shows an error after upload</td><td>Open the newest file in <code>rapsoltech/storage/logs</code> on the server. The last entry says what failed.</td></tr>
+    <tr><td>The live site looks unstyled</td><td><code>2-public_html.zip</code> was not uploaded, or it was extracted into the wrong folder.</td></tr>
+</table>
+
+<p class="foot">Rapsoltech Integrated Solutions Limited &nbsp;·&nbsp; Website Build Guide &nbsp;·&nbsp; Keep this with the Website Launch Guide.</p>
+
+</body>
+</html>

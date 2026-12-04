@@ -48,15 +48,46 @@ class PagesTest extends TestCase
         $this->withoutVite()->get('/blog')->assertNotFound();
     }
 
-    public function test_gallery_is_switched_off_and_nothing_links_to_it(): void
+    public function test_gallery_shows_only_the_photos_the_site_already_uses(): void
     {
-        $this->withoutVite()->get('/gallery')->assertNotFound();
+        // Rendered directly, so this holds whether the page is switched on or off.
+        $html = $this->withoutVite()->view('gallery')->__toString();
 
-        foreach (['/', '/about', '/contact', '/services', '/careers'] as $path) {
-            $this->withoutVite()->get($path)->assertDontSee('href="/gallery"', false);
+        // Nothing from a stock photo site, and none of the old sample captions.
+        foreach (['unsplash', 'pexels', 'KCB', 'Actis', 'Westlands', 'TurboSave', 'Naivasha'] as $leftover) {
+            $this->assertStringNotContainsStringIgnoringCase($leftover, $html);
         }
 
-        $this->get('/sitemap.xml')->assertDontSee('/gallery');
+        // Every picture on the page is a file in public/images.
+        preg_match_all('#<img\s[^>]*?\ssrc="([^"]+)"#', $html, $found);
+        $this->assertGreaterThanOrEqual(13, count($found[1]));
+
+        foreach ($found[1] as $src) {
+            $path = parse_url($src, PHP_URL_PATH);
+            $this->assertStringStartsWith('/images/', $path);
+            $this->assertFileExists(public_path($path));
+        }
+
+        // Every photo a service uses is in the gallery.
+        foreach (\App\Http\Controllers\ServicesController::allServices() as $service) {
+            $this->assertStringContainsString('images/photos/' . $service['photo'], $html);
+        }
+    }
+
+    public function test_links_to_the_gallery_follow_its_route_switch(): void
+    {
+        $on = \Illuminate\Support\Facades\Route::has('gallery');
+
+        $this->withoutVite()->get('/gallery')->assertStatus($on ? 200 : 404);
+
+        // No page may link to the gallery while it is switched off.
+        foreach (['/', '/about', '/contact', '/services', '/careers', '/no-such-page'] as $path) {
+            $page = $this->withoutVite()->get($path);
+            $on ? $page->assertSee('href="/gallery"', false) : $page->assertDontSee('href="/gallery"', false);
+        }
+
+        $sitemap = $this->get('/sitemap.xml');
+        $on ? $sitemap->assertSee('/gallery') : $sitemap->assertDontSee('/gallery');
     }
 
     public function test_about_page_no_longer_makes_the_unverified_claims(): void

@@ -11,7 +11,7 @@
         <div class="absolute -bottom-1.25 -left-1.25 w-2.5 h-2.5 rotate-45 bg-shark-300"></div>
         <div class="absolute -bottom-1.25 -right-1.25 w-2.5 h-2.5 rotate-45 bg-shark-300"></div>
 
-        <p class="text-sm font-semibold uppercase tracking-[0.2em] text-shark-600 mb-7" data-animate>What we do</p>
+        <p class="text-sm font-semibold uppercase tracking-[0.2em] text-gold-800 dark:text-gold-400 mb-7" data-animate>What we do</p>
 
         <h1
             class="font-display text-5xl md:text-6xl font-black leading-[1.05] tracking-tight text-shark-900 mb-6 max-w-3xl"
@@ -30,7 +30,7 @@
             data-animate
             data-delay="3"
         >
-            <p class="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-black-pearl-800 mb-2">For example</p>
+            <p class="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-gold-800 mb-2">For example</p>
             <p class="text-base text-shark-700 leading-relaxed">A new office needs cabling, Wi-Fi, laptops and printers, Microsoft 365 accounts, security settings, furniture and delivery to site, all ready before staff arrive. We can plan and coordinate every part of that and hand over an office that works on the first day.</p>
         </div>
     </div>
@@ -46,7 +46,7 @@
             <div class="px-7 py-14">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 mb-9" data-animate>
                     <div class="lg:col-span-5">
-                        <p class="font-mono text-xs font-semibold uppercase tracking-[0.15em] text-black-pearl-800 mb-3">Area {{ $loop->iteration }} of {{ count($areas) }}</p>
+                        <p class="font-mono text-xs font-semibold uppercase tracking-[0.15em] text-gold-800 dark:text-gold-400 mb-3">Area {{ $loop->iteration }} of {{ count($areas) }}</p>
                         <h2 class="font-display text-3xl md:text-4xl font-bold tracking-tight text-shark-900 leading-tight">
                             {{ $area['title'] }}
                         </h2>
@@ -72,8 +72,8 @@
                             />
                             <div class="flex flex-col flex-1 p-6">
                                 <div class="flex items-center justify-between mb-4">
-                                    <div class="w-10 h-10 rounded-lg flex items-center justify-center bg-black-pearl-50 group-hover:bg-black-pearl-100 transition-colors duration-200">
-                                        <svg class="w-5 h-5 text-black-pearl-800" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                                    <div class="w-10 h-10 rounded-lg flex items-center justify-center bg-gold-100 group-hover:bg-gold-200 transition-colors duration-200">
+                                        <svg class="w-5 h-5 text-gold-800" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
                                             {!! $service['icon'] !!}
                                         </svg>
                                     </div>
@@ -105,7 +105,7 @@
         <div class="absolute -top-1.25 -right-1.25 w-2.5 h-2.5 rotate-45 bg-shark-300 z-10"></div>
 
         <div class="px-7 py-14">
-            <p class="font-mono text-xs font-semibold uppercase tracking-[0.15em] text-black-pearl-800 mb-3" data-animate>Ways to work with us</p>
+            <p class="font-mono text-xs font-semibold uppercase tracking-[0.15em] text-gold-800 dark:text-gold-400 mb-3" data-animate>Ways to work with us</p>
             <h2 class="font-display text-3xl md:text-4xl font-bold tracking-tight text-shark-900 leading-tight mb-9" data-animate>
                 Choose the arrangement that fits.
             </h2>

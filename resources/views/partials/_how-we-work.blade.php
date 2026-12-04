@@ -10,7 +10,7 @@
         {{-- Header --}}
         <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-12" data-animate>
             <div>
-                <p class="font-mono text-xs font-semibold uppercase tracking-[0.15em] text-black-pearl-950 mb-3">How we work</p>
+                <p class="font-mono text-xs font-semibold uppercase tracking-[0.15em] text-gold-800 dark:text-gold-400 mb-3">How we work</p>
                 <h2 class="font-display text-3xl md:text-4xl font-bold tracking-tight text-shark-900 leading-tight">
                     Every engagement follows<br class="hidden md:block" />
                     the same five steps.
@@ -62,18 +62,18 @@
                 <li class="relative bg-white p-6 flex flex-col" data-animate data-delay="{{ min($i + 1, 5) }}">
                     <div class="flex items-center gap-3 mb-5">
                         <span
-                            class="w-8 h-8 rounded-full bg-black-pearl-900 text-white font-display font-bold text-sm flex items-center justify-center shrink-0"
+                            class="w-8 h-8 rounded-full bg-gold-100 text-gold-900 font-display font-bold text-sm flex items-center justify-center shrink-0"
                             aria-hidden="true"
                             >{{ $i + 1 }}</span
                         >
-                        <span class="font-mono text-xs font-bold uppercase tracking-[0.12em] text-shark-600">Step {{ $i + 1 }}</span>
+                        <span class="font-mono text-xs font-bold uppercase tracking-[0.12em] text-gold-800">Step {{ $i + 1 }}</span>
                     </div>
 
                     <h3 class="font-display font-bold text-lg text-shark-900 leading-snug mb-3">{{ $step['title'] }}</h3>
                     <p class="text-sm text-shark-600 leading-relaxed mb-6">{{ $step['desc'] }}</p>
 
                     <div class="mt-auto pt-4 border-t border-shark-100">
-                        <p class="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-black-pearl-800 mb-1.5">You receive</p>
+                        <p class="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-gold-800 mb-1.5">You receive</p>
                         <p class="text-sm font-medium text-shark-800 leading-snug">{{ $step['get'] }}</p>
                     </div>
                 </li>

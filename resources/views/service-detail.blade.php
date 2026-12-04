@@ -45,12 +45,12 @@
         </nav>
 
         <div class="flex items-center gap-3 mb-6" data-animate>
-            <div class="w-11 h-11 rounded-lg flex items-center justify-center bg-black-pearl-50">
-                <svg class="w-5 h-5 text-black-pearl-800" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+            <div class="w-11 h-11 rounded-lg flex items-center justify-center bg-gold-100">
+                <svg class="w-5 h-5 text-gold-800" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
                     {!! $service['icon'] !!}
                 </svg>
             </div>
-            <span class="font-mono text-xs font-semibold uppercase tracking-[0.15em] text-black-pearl-800">{{ $area['title'] }}</span>
+            <span class="font-mono text-xs font-semibold uppercase tracking-[0.15em] text-gold-800 dark:text-gold-400">{{ $area['title'] }}</span>
         </div>
 
         <h1
@@ -87,7 +87,7 @@
                 <p class="font-display text-xl md:text-2xl font-medium text-shark-900 leading-snug">{{ $service['problem'] }}</p>
             </div>
             <div data-animate data-delay="1">
-                <h2 class="font-mono text-xs font-semibold uppercase tracking-[0.15em] text-black-pearl-800 mb-4">What we do about it</h2>
+                <h2 class="font-mono text-xs font-semibold uppercase tracking-[0.15em] text-gold-800 mb-4">What we do about it</h2>
                 <p class="text-base text-shark-700 leading-relaxed">{{ $service['approach'] }}</p>
             </div>
         </div>
@@ -127,7 +127,7 @@
                 </div>
 
                 <div class="rounded-xl border border-shark-200 bg-white p-7">
-                    <h2 class="font-mono text-xs font-semibold uppercase tracking-[0.15em] text-black-pearl-800 mb-3">Suited to</h2>
+                    <h2 class="font-mono text-xs font-semibold uppercase tracking-[0.15em] text-gold-800 mb-3">Suited to</h2>
                     <p class="text-base text-shark-700 leading-relaxed">{{ $service['suited'] }}</p>
                 </div>
             </div>
@@ -154,8 +154,8 @@
                         data-delay="{{ $i + 1 }}"
                     >
                         <div class="flex items-center justify-between mb-4">
-                            <div class="w-10 h-10 rounded-lg flex items-center justify-center bg-black-pearl-50 group-hover:bg-black-pearl-100 transition-colors duration-200">
-                                <svg class="w-5 h-5 text-black-pearl-800" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                            <div class="w-10 h-10 rounded-lg flex items-center justify-center bg-gold-100 group-hover:bg-gold-200 transition-colors duration-200">
+                                <svg class="w-5 h-5 text-gold-800" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
                                     {!! $rel['icon'] !!}
                                 </svg>
                             </div>

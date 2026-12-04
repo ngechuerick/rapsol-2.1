@@ -16,7 +16,7 @@
     <div class="px-7 pt-16 pb-16">
         <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-10" data-animate>
             <div>
-                <p class="font-mono text-xs font-semibold uppercase tracking-[0.15em] text-black-pearl-950 dark:text-gold-400 mb-3">Our work</p>
+                <p class="font-mono text-xs font-semibold uppercase tracking-[0.15em] text-gold-800 dark:text-gold-400 mb-3">Our work</p>
                 <h2
                     class="font-display text-3xl md:text-4xl font-bold tracking-tight text-shark-900 dark:text-white leading-tight"
                 >
@@ -73,7 +73,7 @@
 
                     <div class="p-7 flex flex-col flex-1">
                         <span
-                            class="self-start inline-flex items-center px-2.5 py-1 rounded-md text-xs font-mono font-bold uppercase tracking-wider bg-black-pearl-100 dark:bg-shark-800 text-black-pearl-950 dark:text-shark-300 mb-5"
+                            class="self-start inline-flex items-center px-2.5 py-1 rounded-md text-xs font-mono font-bold uppercase tracking-wider bg-gold-100 dark:bg-shark-800 text-gold-900 dark:text-gold-300 mb-5"
                         >
                             {{ $project['sector'] }}
                         </span>
@@ -88,7 +88,7 @@
                         <p class="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-shark-500 dark:text-shark-400 mt-6 mb-2">The problem</p>
                         <p class="text-sm text-shark-600 dark:text-shark-400 leading-relaxed">{{ $project['problem'] }}</p>
 
-                        <p class="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-black-pearl-700 dark:text-gold-400 mt-6 mb-3">What we built</p>
+                        <p class="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-gold-800 dark:text-gold-400 mt-6 mb-3">What we built</p>
                         <ul class="space-y-2.5">
                             @foreach ($project['built'] as $item)
                                 <li class="flex items-start gap-2.5 text-sm text-shark-700 dark:text-shark-300 leading-snug">

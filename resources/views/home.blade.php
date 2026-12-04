@@ -22,7 +22,15 @@
         {{-- Legibility gradient --}}
         <div
             class="absolute inset-0"
-            style="background: linear-gradient(90deg, rgba(10, 22, 40, 0.94) 0%, rgba(10, 22, 40, 0.86) 38%, rgba(10, 22, 40, 0.45) 70%, rgba(10, 22, 40, 0.2) 100%)"
+            style="
+                background: linear-gradient(
+                    90deg,
+                    rgba(10, 22, 40, 0.94) 0%,
+                    rgba(10, 22, 40, 0.86) 38%,
+                    rgba(10, 22, 40, 0.45) 70%,
+                    rgba(10, 22, 40, 0.2) 100%
+                );
+            "
             aria-hidden="true"
         ></div>
         <div
@@ -47,7 +55,7 @@
         >
             {{-- Eyebrow: the company tagline --}}
             <div class="flex items-center gap-3 mb-7" data-animate>
-                <div class="w-8 h-0.5 rounded-full bg-gold-400 shrink-0"></div>
+                {{-- <div class="w-8 h-0.5 rounded-full bg-gold-400 shrink-0"></div> --}}
                 <span class="text-sm font-semibold uppercase tracking-[0.2em] text-gold-300">
                     Integrated Solutions. Reliable Results.
                 </span>
@@ -70,7 +78,7 @@
             </h1>
 
             {{-- Sub: the opening line of the company profile --}}
-            <p class="text-lg leading-relaxed max-w-xl mb-10 text-shark-100" data-animate data-delay="2">Dependable IT, practical advice and the supplies, logistics and support services that keep organisations working. Based in Kenya, with plans to grow across Africa.</p>
+            <p class="text-lg leading-relaxed max-w-xl mb-10 text-shark-100" data-animate data-delay="2">Dependable IT, practical advice and the supplies, logistics and support services that keep organisations working.</p>
 
             {{-- CTAs --}}
             <div class="flex flex-wrap items-center gap-4" data-animate data-delay="3">
@@ -104,9 +112,14 @@
                 data-delay="4"
             >
                 <div>
-                    <dt class="font-mono text-xs font-semibold uppercase tracking-[0.15em] text-gold-300 mb-1">Email</dt>
+                    <dt class="font-mono text-xs font-semibold uppercase tracking-[0.15em] text-gold-300 mb-1">
+                        Email
+                    </dt>
                     <dd>
-                        <a href="mailto:info@rapsoltechconsulting.co.ke" class="font-semibold text-white hover:text-gold-300 transition-colors">
+                        <a
+                            href="mailto:info@rapsoltechconsulting.co.ke"
+                            class="font-semibold text-white hover:text-gold-300 transition-colors"
+                        >
                             info@rapsoltechconsulting.co.ke
                         </a>
                     </dd>
@@ -114,12 +127,12 @@
                 <div>
                     <dt class="font-mono text-xs font-semibold uppercase tracking-[0.15em] text-gold-300 mb-1">Call</dt>
                     <dd>
-                        <a href="tel:+254103184092" class="font-semibold text-white hover:text-gold-300 transition-colors">+254 103 184 092</a>
+                        <a
+                            href="tel:+254103184092"
+                            class="font-semibold text-white hover:text-gold-300 transition-colors"
+                            >+254 103 184 092</a
+                        >
                     </dd>
-                </div>
-                <div>
-                    <dt class="font-mono text-xs font-semibold uppercase tracking-[0.15em] text-gold-300 mb-1">Office hours</dt>
-                    <dd class="font-semibold text-white">Monday to Friday, 8.00 am to 5.00 pm</dd>
                 </div>
             </dl>
         </div>

@@ -37,6 +37,11 @@ Route::get('/cookie-policy', fn () => view('cookie-policy'))->name('cookie-polic
 Route::get('/sitemap.xml', function () {
     $paths = ['/', '/about', '/services', '/careers', '/contact', '/privacy', '/terms', '/cookie-policy'];
 
+    // The gallery is listed only while its route above is switched on.
+    if (Route::has('gallery')) {
+        $paths[] = '/gallery';
+    }
+
     foreach (ServicesController::allServices() as $service) {
         $paths[] = '/services/' . $service['slug'];
     }

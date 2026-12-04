@@ -11,7 +11,7 @@
         {{-- Header --}}
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 mb-12" data-animate>
             <div class="lg:col-span-7">
-                <p class="font-mono text-xs font-semibold uppercase tracking-[0.15em] text-black-pearl-950 mb-5">Why work with us</p>
+                <p class="font-mono text-xs font-semibold uppercase tracking-[0.15em] text-gold-800 dark:text-gold-400 mb-5">Why work with us</p>
                 <h2 class="font-display text-3xl md:text-5xl font-bold tracking-tight text-shark-900 leading-[1.08]">
                     One team, accountable<br class="hidden md:block" />
                     for the result.
@@ -53,7 +53,7 @@
                 ['In it for the long term', 'We judge our success by how long clients stay with us. We grow when our clients grow, so we build services that expand as their needs change.'],
             ] as $i => [$title, $desc])
                 <div class="p-7 border-r border-b border-shark-200 bg-white/60" data-animate data-delay="{{ ($i % 3) + 1 }}">
-                    <p class="font-mono text-xs font-bold text-black-pearl-800 mb-4">0{{ $i + 1 }}</p>
+                    <p class="font-mono text-xs font-bold text-gold-800 mb-4">0{{ $i + 1 }}</p>
                     <h3 class="font-display font-bold text-lg text-shark-900 leading-snug mb-3">{{ $title }}</h3>
                     <p class="text-sm text-shark-600 leading-relaxed">{{ $desc }}</p>
                 </div>

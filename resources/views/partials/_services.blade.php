@@ -19,7 +19,7 @@
 
     {{-- Section header --}}
     <div class="px-7 pt-16 pb-10" data-animate>
-        <p class="font-mono text-xs font-semibold uppercase tracking-[0.15em] text-black-pearl-900 mb-3">What we do</p>
+        <p class="font-mono text-xs font-semibold uppercase tracking-[0.15em] text-gold-800 dark:text-gold-400 mb-3">What we do</p>
         <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
             <h2 class="font-display text-3xl md:text-4xl font-bold tracking-tight text-shark-900 leading-tight">
                 Technology, advice, supply<br class="hidden md:block" />
@@ -53,7 +53,7 @@
 
                     {{-- Area --}}
                     <div class="lg:col-span-3 p-6 lg:p-7 bg-black-pearl-50/60 border-b lg:border-b-0 lg:border-r border-shark-200">
-                        <p class="font-mono text-xs font-bold text-black-pearl-800 mb-3">0{{ $loop->iteration }}</p>
+                        <p class="font-mono text-xs font-bold text-gold-800 mb-3">0{{ $loop->iteration }}</p>
                         <h3 class="font-display font-bold text-xl text-shark-900 leading-snug mb-2">{{ $area['title'] }}</h3>
                         <p class="text-sm text-shark-600 leading-relaxed">{{ $area['desc'] }}</p>
                     </div>
@@ -68,15 +68,15 @@
                                 <li class="bg-white">
                                     <a
                                         href="{{ route('services.show', $service['slug']) }}"
-                                        class="group flex items-center gap-3.5 h-full px-5 py-4 hover:bg-black-pearl-50/70 transition-colors duration-200"
+                                        class="group flex items-center gap-3.5 h-full px-5 py-4 hover:bg-gold-50/70 transition-colors duration-200"
                                     >
-                                        <span class="w-9 h-9 rounded-lg flex items-center justify-center bg-black-pearl-50 group-hover:bg-black-pearl-100 shrink-0 transition-colors duration-200">
-                                            <svg class="w-[1.125rem] h-[1.125rem] text-black-pearl-800" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                                        <span class="w-9 h-9 rounded-lg flex items-center justify-center bg-gold-100 group-hover:bg-gold-200 shrink-0 transition-colors duration-200">
+                                            <svg class="w-[1.125rem] h-[1.125rem] text-gold-800" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
                                                 {!! $service['icon'] !!}
                                             </svg>
                                         </span>
                                         <span class="font-display font-semibold text-base text-shark-900 leading-snug">{{ $service['title'] }}</span>
-                                        <svg class="w-4 h-4 text-shark-400 ml-auto shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-black-pearl-800" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                                        <svg class="w-4 h-4 text-shark-400 ml-auto shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-gold-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                                             <path d="M5 12h14M12 5l7 7-7 7" />
                                         </svg>
                                     </a>
@@ -94,11 +94,11 @@
                                 <li class="bg-white">
                                     <a
                                         href="{{ route('services.show', $service['slug']) }}"
-                                        class="group flex flex-col h-full p-6 lg:p-7 hover:bg-black-pearl-50/70 transition-colors duration-200"
+                                        class="group flex flex-col h-full p-6 lg:p-7 hover:bg-gold-50/70 transition-colors duration-200"
                                     >
                                         <span class="flex items-center gap-3.5 mb-3">
-                                            <span class="w-10 h-10 rounded-lg flex items-center justify-center bg-black-pearl-50 group-hover:bg-black-pearl-100 shrink-0 transition-colors duration-200">
-                                                <svg class="w-5 h-5 text-black-pearl-800" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                                            <span class="w-10 h-10 rounded-lg flex items-center justify-center bg-gold-100 group-hover:bg-gold-200 shrink-0 transition-colors duration-200">
+                                                <svg class="w-5 h-5 text-gold-800" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
                                                     {!! $service['icon'] !!}
                                                 </svg>
                                             </span>

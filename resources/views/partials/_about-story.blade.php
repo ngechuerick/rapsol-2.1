@@ -6,7 +6,7 @@
     <div class="px-7 py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
         {{-- Story --}}
         <div class="lg:col-span-7" data-animate>
-            <p class="font-mono text-xs font-semibold uppercase tracking-[0.15em] text-black-pearl-800 mb-4">Who we are</p>
+            <p class="font-mono text-xs font-semibold uppercase tracking-[0.15em] text-gold-800 dark:text-gold-400 mb-4">Who we are</p>
             <h2 class="font-display text-3xl md:text-4xl font-bold tracking-tight text-shark-900 leading-tight mb-6">
                 One roof, one team accountable for the result.
             </h2>
@@ -21,12 +21,11 @@
         {{-- Company at a glance --}}
         <div class="lg:col-span-5" data-animate data-delay="1">
             <div class="rounded-xl border border-shark-200 bg-white overflow-hidden">
-                <h2 class="px-6 py-4 font-mono text-xs font-semibold uppercase tracking-[0.15em] text-black-pearl-800 bg-black-pearl-50/60 border-b border-shark-200">
+                <h2 class="px-6 py-4 font-mono text-xs font-semibold uppercase tracking-[0.15em] text-gold-800 bg-black-pearl-50/60 border-b border-shark-200">
                     Company at a glance
                 </h2>
                 <dl class="divide-y divide-shark-200">
                     @foreach ([
-                        ['Registered name', 'Rapsoltech Integrated Solutions Limited'],
                         ['What we do', 'Technology and digital services, business consulting, procurement and supply, logistics and operations, and corporate and institutional support'],
                         ['Who we serve', 'Companies, SMEs, NGOs and development partners, government and public institutions, schools and colleges, healthcare providers, and financial and trading businesses'],
                         ['Head office', 'Ruiru, Kiambu County, Kenya'],

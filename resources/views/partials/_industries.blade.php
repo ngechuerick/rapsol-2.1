@@ -11,7 +11,7 @@
     <div class="px-7 pt-16 pb-16">
         <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-10" data-animate>
             <div>
-                <p class="font-mono text-xs font-semibold uppercase tracking-[0.15em] text-black-pearl-950 mb-3">Who we work with</p>
+                <p class="font-mono text-xs font-semibold uppercase tracking-[0.15em] text-gold-800 dark:text-gold-400 mb-3">Who we work with</p>
                 <h2 class="font-display text-3xl md:text-4xl font-bold tracking-tight text-shark-900 leading-tight">
                     Industries we serve
                 </h2>
